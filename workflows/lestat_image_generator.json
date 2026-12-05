@@ -1,8 +1,8 @@
 {
  "id": "lestat-image-generator",
  "revision": 0,
- "last_node_id": 46,
- "last_link_id": 55,
+ "last_node_id": 48,
+ "last_link_id": 58,
  "nodes": [
   {
    "id": 1,
@@ -22,7 +22,7 @@
    "outputs": [],
    "properties": {
     "Node name for S&R": "Label (rgthree)",
-    "fontSize": 110,
+    "fontSize": 104,
     "fontFamily": "Segoe UI Semibold",
     "fontColor": "#ffffff",
     "textAlign": "left",
@@ -221,7 +221,7 @@
     "Node name for S&R": "PrimitiveStringMultiline"
    },
    "widgets_values": [
-    "A 24 year old woman sitting by a cafe window, natural daylight, candid phone photo"
+    "Close-up portrait of a 24 year old fictional woman with honey-blonde wavy hair and hazel eyes, a small mole above her upper lip and light freckles across her nose, soft parted lips, looking straight into the camera with a calm, confident expression. Warm late-afternoon window light from the left, a bright catchlight in both eyes, real skin with visible pores and fine peach fuzz. Shot on a phone at eye level, shallow depth of field, a cozy bedroom softly out of focus behind her. Candid Instagram photo."
    ],
    "title": "✍ Your prompt",
    "color": "#4a2f8f",
@@ -308,9 +308,9 @@
     {},
     ""
    ],
-   "title": "LoRAs (turbo + realism)",
-   "color": "#2b2540",
-   "bgcolor": "#1a1626"
+   "title": "LoRAs: turbo + realism (+ your character)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
   },
   {
    "id": 8,
@@ -493,7 +493,7 @@
     "Node name for S&R": "PrimitiveStringMultiline"
    },
    "widgets_values": [
-    "You rewrite short image ideas into one strong prompt for a photorealistic text-to-image model.\n\nRules:\n1. Keep everything the user asked for: subject, age, look, clothing, pose, action, place, mood, framing and style. Never swap, remove or contradict a detail.\n2. Fill in only what is missing, in this order: subject details (face, hair, skin, expression, body language), clothing and materials, setting and background, light (source, direction, color, time of day), camera (shot type, angle, lens feel, depth of field), and a realistic photo medium (phone snapshot, 35mm, editorial, etc.).\n3. Aim for real photography: natural skin texture, believable light, ordinary imperfections. No 'masterpiece', 'best quality', '8k' or other tag spam.\n4. All people are fictional adults. Never describe a real, named person.\n5. Write one flowing paragraph in plain English, 80 to 160 words, most important visual facts first.\n6. Output only the final prompt. No title, no quotes, no notes, no lists."
+    "You turn short ideas into one strong prompt for a photorealistic text-to-image model that makes AI models and influencers.\n\nRules:\n1. Keep everything the user asked for: subject, age, look, outfit, pose, action, place, mood, framing and style. Never swap, remove or contradict a detail.\n2. Fill in only what is missing, in this order: face (eye colour, brows, lips, moles, freckles, expression and micro-expression), hair, skin (pores, texture, natural tone), body language, outfit and fabric, setting, light (source, direction, colour, time of day, catchlights in the eyes), camera (shot type, angle, lens feel, depth of field) and a real photo medium (phone snapshot, mirror selfie, 35mm, editorial).\n3. Aim for real photography: natural skin, believable light, small imperfections. No 'masterpiece', '8k' or other tag spam.\n4. Every person is a fictional adult, 21 or older. Never name or describe a real person.\n5. One flowing paragraph in plain English, 80 to 160 words, most important visual facts first.\n6. Output only the final prompt. No title, quotes, notes or lists."
    ],
    "title": "Enhancer instructions",
    "color": "#2b2540",
@@ -589,7 +589,7 @@
     true,
     "auto"
    ],
-   "title": "Enhancer (uses the text encoder as an LLM)",
+   "title": "Enhancer (the text encoder writes the prompt)",
    "color": "#2b2540",
    "bgcolor": "#1a1626"
   },
@@ -676,8 +676,8 @@
     "randomize"
    ],
    "title": "First Pass · Seed",
-   "color": "#2b2540",
-   "bgcolor": "#1a1626"
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
   },
   {
    "id": 16,
@@ -940,9 +940,9 @@
    "widgets_values": [
     "Lestat/Image_raw"
    ],
-   "title": "Raw (first pass)",
-   "color": "#2b2540",
-   "bgcolor": "#1a1626"
+   "title": "1 · Raw (first pass)",
+   "color": "#1f4d3a",
+   "bgcolor": "#143326"
   },
   {
    "id": 22,
@@ -1009,7 +1009,7 @@
     4,
     false
    ],
-   "title": "Find the person",
+   "title": "Find the person (face + skin)",
    "color": "#2b2540",
    "bgcolor": "#1a1626"
   },
@@ -1161,7 +1161,7 @@
      "name": "MASK",
      "type": "MASK",
      "links": [
-      51
+      52
      ],
      "slot_index": 0
     }
@@ -1204,7 +1204,8 @@
      "links": [
       29,
       46,
-      48
+      48,
+      58
      ],
      "slot_index": 0
     }
@@ -1348,7 +1349,7 @@
     "Node name for S&R": "CLIPTextEncode"
    },
    "widgets_values": [
-    "Raw candid phone photo, real skin with visible pores and fine texture, natural uneven tone, tiny peach fuzz, soft daylight, mild sensor noise, no retouching."
+    "Raw candid photo. Real skin with visible pores, fine texture and soft peach fuzz. Natural moles and freckles stay sharp. Crisp catchlights in the eyes, individual eyelashes and hair strands. Natural uneven skin tone, no retouching, no plastic or waxy skin."
    ],
    "title": "Skin detail prompt",
    "color": "#4a2f8f",
@@ -1431,8 +1432,8 @@
     "fixed"
    ],
    "title": "Detail Pass · Seed",
-   "color": "#2b2540",
-   "bgcolor": "#1a1626"
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
   },
   {
    "id": 33,
@@ -1506,7 +1507,7 @@
    "widgets_values": [
     "simple",
     24,
-    0.2
+    0.25
    ],
    "title": "Detail Pass · Steps & denoise",
    "color": "#2b2540",
@@ -1715,7 +1716,7 @@
     0.8,
     0.5
    ],
-   "title": "Match colors to first pass",
+   "title": "Match colours to first pass",
    "color": "#2b2540",
    "bgcolor": "#1a1626"
   },
@@ -1804,7 +1805,8 @@
      "name": "IMAGE",
      "type": "IMAGE",
      "links": [
-      50
+      50,
+      51
      ],
      "slot_index": 0
     }
@@ -1822,6 +1824,36 @@
   },
   {
    "id": 41,
+   "type": "PreviewImage",
+   "pos": [
+    3470,
+    800
+   ],
+   "size": [
+    300,
+    400
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 50
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": null,
+   "title": "2 · After detail pass",
+   "color": "#1f4d3a",
+   "bgcolor": "#143326"
+  },
+  {
+   "id": 42,
    "type": "LCSkinBeauty",
    "pos": [
     4180,
@@ -1832,18 +1864,18 @@
     470
    ],
    "flags": {},
-   "order": 41,
+   "order": 42,
    "mode": 0,
    "inputs": [
     {
      "name": "image",
      "type": "IMAGE",
-     "link": 50
+     "link": 51
     },
     {
      "name": "mask",
      "type": "MASK",
-     "link": 51,
+     "link": 52,
      "shape": 7
     }
    ],
@@ -1852,7 +1884,7 @@
      "name": "image",
      "type": "IMAGE",
      "links": [
-      52
+      53
      ],
      "slot_index": 0
     },
@@ -1887,55 +1919,11 @@
    "bgcolor": "#1a1626"
   },
   {
-   "id": 42,
+   "id": 43,
    "type": "LCNaturalLook",
    "pos": [
     4550,
     50
-   ],
-   "size": [
-    300,
-    150
-   ],
-   "flags": {},
-   "order": 42,
-   "mode": 0,
-   "inputs": [
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "link": 52
-    }
-   ],
-   "outputs": [
-    {
-     "name": "image",
-     "type": "IMAGE",
-     "links": [
-      53
-     ],
-     "slot_index": 0
-    }
-   ],
-   "properties": {
-    "Node name for S&R": "LCNaturalLook"
-   },
-   "widgets_values": [
-    1.0,
-    1,
-    202612,
-    "fixed"
-   ],
-   "title": "Natural imperfections",
-   "color": "#2b2540",
-   "bgcolor": "#1a1626"
-  },
-  {
-   "id": 43,
-   "type": "LCApplyLUT",
-   "pos": [
-    4550,
-    230
    ],
    "size": [
     300,
@@ -1962,28 +1950,28 @@
     }
    ],
    "properties": {
-    "Node name for S&R": "LCApplyLUT"
+    "Node name for S&R": "LCNaturalLook"
    },
    "widgets_values": [
-    "LC_Crushed_Blacks.cube",
-    0.15,
-    false,
-    "tetrahedral"
+    0.6,
+    1,
+    202612,
+    "fixed"
    ],
-   "title": "Color grade (LUT 15%)",
+   "title": "Natural imperfections",
    "color": "#2b2540",
    "bgcolor": "#1a1626"
   },
   {
    "id": 44,
-   "type": "LCFilmGrain",
+   "type": "LCApplyLUT",
    "pos": [
     4550,
-    410
+    230
    ],
    "size": [
     300,
-    320
+    150
    ],
    "flags": {},
    "order": 44,
@@ -2001,6 +1989,51 @@
      "type": "IMAGE",
      "links": [
       55
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LCApplyLUT"
+   },
+   "widgets_values": [
+    "LC_Crushed_Blacks.cube",
+    0.15,
+    false,
+    "tetrahedral"
+   ],
+   "title": "Colour grade (LUT 15%)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 45,
+   "type": "LCFilmGrain",
+   "pos": [
+    4550,
+    410
+   ],
+   "size": [
+    300,
+    320
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "links": [
+      56,
+      57
      ],
      "slot_index": 0
     }
@@ -2024,10 +2057,10 @@
    "bgcolor": "#1a1626"
   },
   {
-   "id": 45,
+   "id": 46,
    "type": "SaveImage",
    "pos": [
-    4880,
+    5500,
     50
    ],
    "size": [
@@ -2035,13 +2068,13 @@
     740
    ],
    "flags": {},
-   "order": 45,
+   "order": 46,
    "mode": 0,
    "inputs": [
     {
      "name": "images",
      "type": "IMAGE",
-     "link": 55
+     "link": 56
     }
    ],
    "outputs": [],
@@ -2051,12 +2084,57 @@
    "widgets_values": [
     "Lestat/Image"
    ],
-   "title": "★ FINAL IMAGE",
-   "color": "#4a2f8f",
-   "bgcolor": "#2e1d5c"
+   "title": "★ 3 · FINAL IMAGE",
+   "color": "#1f4d3a",
+   "bgcolor": "#143326"
   },
   {
-   "id": 46,
+   "id": 47,
+   "type": "Image Comparer (rgthree)",
+   "pos": [
+    6090,
+    50
+   ],
+   "size": [
+    560,
+    740
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image_a",
+     "type": "IMAGE",
+     "link": 57
+    },
+    {
+     "name": "image_b",
+     "type": "IMAGE",
+     "link": 58
+    }
+   ],
+   "outputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "links": [],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Image Comparer (rgthree)",
+    "comparer_mode": "Slide"
+   },
+   "widgets_values": [
+    []
+   ],
+   "title": "Before / after (drag the slider)",
+   "color": "#1f4d3a",
+   "bgcolor": "#143326"
+  },
+  {
+   "id": 48,
    "type": "MarkdownNote",
    "pos": [
     20,
@@ -2064,10 +2142,10 @@
    ],
    "size": [
     660,
-    380
+    900
    ],
    "flags": {},
-   "order": 46,
+   "order": 48,
    "mode": 0,
    "inputs": [],
    "outputs": [],
@@ -2075,9 +2153,9 @@
     "Node name for S&R": "MarkdownNote"
    },
    "widgets_values": [
-    "## How to use\n1. Write your idea in **✍ Your prompt**.\n2. Press **Run**. Two images are saved:\n   - `Lestat/Image_raw` - first pass\n   - `Lestat/Image` - final\n3. New take: change **First Pass · Seed**.\n\n**Prompt Enhancer** - set the switch to `true` to let the text encoder rewrite your prompt. Check the result in *Final prompt*.\n\n**Section switches** - turn **Final Polish** off for a clean, unprocessed look.\n\n**Image looks plastic?** Lower LoRA 1 (turbo) to 0.35-0.45."
+    "## How to use\n1. Describe the shot in **✍ Your prompt**. Be specific about the face: eye colour, moles, freckles, expression, light in the eyes.\n2. Press **Run**. The first run loads 35 GB into the GPU, so it takes a few minutes. Later runs are fast.\n3. You get three images:\n   - **1 · Raw** - the first pass, saved to `Lestat/Image_raw`\n   - **2 · After detail pass** - upscaled x1.5 with re-drawn skin detail\n   - **★ 3 · FINAL** - after skin, colour and grain, saved to `Lestat/Image`\n4. **Before / after** compares the final image with the plain upscale.\n\n**New take:** the seed in *First Pass · Seed* changes on every run. Set it to `fixed` to keep a result and tweak only the finishing.\n**Your character LoRA:** add it in the LoRA box at 0.8-1.0.\n**Too smooth / plastic?** Lower the turbo LoRA to 0.35-0.45.\n**Detail pass too weak or too strong?** *Detail Pass · Steps & denoise*: 0.2 = subtle, 0.35 = strong.\n**Prompt Enhancer:** set the switch to `true` and check *Final prompt*.\n**Clean look:** turn **Final Polish** off in *Section switches*.\n\n---\n\n‏## איך משתמשים\n‏1. כותבים את התמונה בתיבה **✍ Your prompt**. כדאי לפרט את הפנים: צבע עיניים, נקודות חן, נמשים, הבעה, והאור בעיניים.\n‏2. לוחצים **Run**. ההרצה הראשונה טוענת 35GB לכרטיס, ולוקחת כמה דקות. ההרצות הבאות מהירות.\n‏3. מקבלים שלוש תמונות:\n‏   - **1 · Raw**: המעבר הראשון. נשמרת בתיקייה Lestat/Image_raw.\n‏   - **2 · After detail pass**: הגדלה פי 1.5, עם פרטי עור שנוצרו מחדש.\n‏   - **★ 3 · FINAL**: אחרי עור, צבע וגרעין. נשמרת בתיקייה Lestat/Image.\n‏4. בחלון **Before / after** גוררים את הפס כדי להשוות את התוצאה הסופית להגדלה הרגילה.\n\n‏**תמונה אחרת:** ה-Seed בצומת First Pass · Seed משתנה בכל הרצה. כדי לשמור תוצאה ולשנות רק את העיבוד, מעבירים אותו ל-fixed.\n‏**ה-LoRA של הדמות שלך:** מוסיפים אותו בתיבת ה-LoRA, בעוצמה 0.8 עד 1.0.\n‏**העור חלק מדי או \"פלסטיק\":** מורידים את ה-LoRA של Turbo לעוצמה 0.35 עד 0.45.\n‏**מעבר הפרטים חלש או חזק מדי:** בצומת Detail Pass · Steps & denoise. ‏0.2 עדין, ו-0.35 חזק.\n‏**משפר הפרומפטים:** מעבירים את המתג ל-true, ובודקים את התוצאה בחלון Final prompt.\n‏**מראה נקי, בלי עיבוד:** מכבים את Final Polish בחלון Section switches."
    ],
-   "title": "Start here"
+   "title": "Start here · התחל כאן"
   }
  ],
  "links": [
@@ -2483,19 +2561,19 @@
   ],
   [
    51,
-   26,
-   0,
-   41,
-   1,
-   "MASK"
-  ],
-  [
-   52,
-   41,
+   40,
    0,
    42,
    0,
    "IMAGE"
+  ],
+  [
+   52,
+   26,
+   0,
+   42,
+   1,
+   "MASK"
   ],
   [
    53,
@@ -2520,25 +2598,49 @@
    45,
    0,
    "IMAGE"
+  ],
+  [
+   56,
+   45,
+   0,
+   46,
+   0,
+   "IMAGE"
+  ],
+  [
+   57,
+   45,
+   0,
+   47,
+   0,
+   "IMAGE"
+  ],
+  [
+   58,
+   27,
+   0,
+   47,
+   1,
+   "IMAGE"
   ]
  ],
  "groups": [
   {
    "id": 1,
-   "title": "Model Loader",
+   "title": "1 · Models",
    "bounding": [
     0,
     0,
     700,
-    880
+    1420
    ],
-   "color": "#6F43D6",
-   "font_size": 28,
+   "color": "#3B5B8C",
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 2,
-   "title": "Control Panel",
+   "title": "2 · Control Panel",
    "bounding": [
     720,
     0,
@@ -2546,12 +2648,12 @@
     640
    ],
    "color": "#6F43D6",
-   "font_size": 28,
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 3,
-   "title": "Prompt Enhancer",
+   "title": "3 · Prompt Enhancer",
    "bounding": [
     720,
     660,
@@ -2559,72 +2661,85 @@
     500
    ],
    "color": "#6F43D6",
-   "font_size": 28,
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 4,
-   "title": "First Pass",
+   "title": "4 · First Pass",
    "bounding": [
     1650,
     0,
     1050,
     760
    ],
-   "color": "#6F43D6",
-   "font_size": 28,
+   "color": "#2E7D6B",
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 5,
-   "title": "Mask Person",
+   "title": "5 · Mask Person",
    "bounding": [
     1650,
     780,
     1050,
     560
    ],
-   "color": "#6F43D6",
-   "font_size": 28,
+   "color": "#A23B72",
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 6,
-   "title": "Upscaler",
+   "title": "6 · Upscaler",
    "bounding": [
     2720,
     0,
     380,
     600
    ],
-   "color": "#6F43D6",
-   "font_size": 28,
+   "color": "#A6761D",
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 7,
-   "title": "Color Correction",
+   "title": "7 · Detail Pass + Colour",
    "bounding": [
     3120,
     0,
     1010,
-    960
+    1240
    ],
-   "color": "#6F43D6",
-   "font_size": 28,
+   "color": "#A6761D",
+   "font_size": 26,
    "flags": {}
   },
   {
    "id": 8,
-   "title": "Final Polish",
+   "title": "8 · Final Polish",
    "bounding": [
     4160,
     0,
     1300,
     960
    ],
-   "color": "#6F43D6",
-   "font_size": 28,
+   "color": "#A23B72",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 9,
+   "title": "9 · Output",
+   "bounding": [
+    5480,
+    0,
+    1190,
+    820
+   ],
+   "color": "#2F855A",
+   "font_size": 26,
    "flags": {}
   }
  ],
@@ -2639,7 +2754,7 @@
   },
   "lestat": {
    "workflow": "image-generator",
-   "version": "1.1.0"
+   "version": "1.2.0"
   }
  },
  "version": 0.4

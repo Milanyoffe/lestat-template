@@ -1,0 +1,1541 @@
+{
+ "id": "lestat-dataset-generator",
+ "revision": 0,
+ "last_node_id": 28,
+ "last_link_id": 29,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Label (rgthree)",
+   "pos": [
+    0,
+    -330
+   ],
+   "size": [
+    1500,
+    200
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Label (rgthree)",
+    "fontSize": 104,
+    "fontFamily": "Segoe UI Semibold",
+    "fontColor": "#ffffff",
+    "textAlign": "left",
+    "backgroundColor": "#6F43D6",
+    "padding": 40,
+    "borderRadius": 40,
+    "angle": 0
+   },
+   "widgets_values": null,
+   "title": "LESTAT  ·  Dataset Generator",
+   "color": "#fff0",
+   "bgcolor": "#fff0"
+  },
+  {
+   "id": 2,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    50
+   ],
+   "size": [
+    330,
+    100
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "qwen_image_edit_2511_fp8mixed.safetensors",
+    "default"
+   ],
+   "title": "Qwen-Image-Edit 2511 (fp8)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 3,
+   "type": "LoraLoaderModelOnly",
+   "pos": [
+    20,
+    190
+   ],
+   "size": [
+    330,
+    100
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoraLoaderModelOnly"
+   },
+   "widgets_values": [
+    "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+    1
+   ],
+   "title": "Lightning (8 steps)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 4,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    20,
+    320
+   ],
+   "size": [
+    330,
+    120
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 2,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Extra LoRAs (optional)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 5,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    20,
+    470
+   ],
+   "size": [
+    330,
+    70
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      21
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    3
+   ],
+   "title": "Shift (3)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 6,
+   "type": "CLIPLoader",
+   "pos": [
+    380,
+    50
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      15
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+    "qwen_image",
+    "default"
+   ],
+   "title": "Text encoder (Qwen2.5-VL 7B)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 7,
+   "type": "VAELoader",
+   "pos": [
+    380,
+    220
+   ],
+   "size": [
+    320,
+    70
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      16,
+      26
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "title": "VAE",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 8,
+   "type": "LoadImage",
+   "pos": [
+    760,
+    50
+   ],
+   "size": [
+    320,
+    400
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      17
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "📷 Picture 1 · Face reference",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 9,
+   "type": "LoadImage",
+   "pos": [
+    1100,
+    50
+   ],
+   "size": [
+    320,
+    400
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      18
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "MASK",
+     "type": "MASK",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "LoadImage"
+   },
+   "widgets_values": [
+    "example.png",
+    "image"
+   ],
+   "title": "📷 Picture 2 · Body reference",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 10,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    760,
+    480
+   ],
+   "size": [
+    660,
+    160
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      11
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "Fictional 24 year old woman, honey-blonde wavy hair, hazel eyes, a small mole above the upper lip, light freckles across the nose, slim athletic build."
+   ],
+   "title": "✍ Character description",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 11,
+   "type": "PrimitiveString",
+   "pos": [
+    760,
+    670
+   ],
+   "size": [
+    660,
+    70
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      12
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveString"
+   },
+   "widgets_values": [
+    "ohwx woman"
+   ],
+   "title": "✍ Trigger word (for captions)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 12,
+   "type": "PrimitiveInt",
+   "pos": [
+    1480,
+    50
+   ],
+   "size": [
+    320,
+    90
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      4,
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    1,
+    "increment"
+   ],
+   "title": "Shot number (1-24, counts up)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 13,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    1480,
+    170
+   ],
+   "size": [
+    560,
+    600
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      6,
+      8
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "{\n \"1\": \"Front-facing close-up studio portrait, head straight and level, neutral relaxed expression, looking into the camera. Soft even studio light, plain light grey background. Framed from the upper shoulders up. Plain black tank top.\",\n \"2\": \"Close-up studio portrait with the head turned 45 degrees to her left, eyes to the camera, neutral expression. Soft even studio light, plain light grey background, shoulders up. Plain black tank top.\",\n \"3\": \"Close-up studio portrait with the head turned 45 degrees to her right, eyes to the camera, soft neutral expression. Soft even studio light, plain light grey background, shoulders up. Plain black tank top.\",\n \"4\": \"True side profile facing left, 90 degrees, neutral expression, shoulders up. Soft even studio light, plain light grey background. Plain black tank top.\",\n \"5\": \"True side profile facing right, 90 degrees, calm expression, shoulders up. Soft even studio light, plain light grey background. Plain black tank top.\",\n \"6\": \"Close-up from behind, she looks back over her left shoulder straight at the camera with a slight smile. Soft studio light, plain light grey background.\",\n \"7\": \"Front close-up portrait, a big genuine smile showing teeth, eyes slightly squinting with joy. Soft studio light, plain light grey background, shoulders up. Plain black tank top.\",\n \"8\": \"Close-up portrait, she laughs naturally with her head tilted slightly back, candid moment. Soft studio light, plain light grey background.\",\n \"9\": \"Close-up portrait, a soft sultry gaze into the camera, lips slightly parted, chin slightly lowered. Warm low-key light from one side, dark background, bright catchlight in the eyes.\",\n \"10\": \"Low-angle close-up, camera below her chin looking up, she looks down into the lens with a confident expression. Bright daylight, clear blue sky behind her.\",\n \"11\": \"High-angle selfie, arm extended, she looks up into the phone camera with a playful smile. Bright window light, cozy bedroom softly blurred behind her.\",\n \"12\": \"Extreme close-up of her eyes and the upper half of her face, every pore, eyelash and natural skin mark visible, bright catchlights in the eyes. Soft daylight.\",\n \"13\": \"Half-body photo, white ribbed tank top and light blue jeans, standing by a large window, relaxed pose, soft natural daylight, minimal bright apartment.\",\n \"14\": \"Half-body studio photo in a black lace bralette, arms relaxed, calm confident look into the camera. Soft studio light, plain light grey background.\",\n \"15\": \"Full-body photo standing straight facing the camera, arms relaxed, in a fitted black bodysuit, barefoot. Soft even studio light, plain light grey background, whole body in frame head to toe.\",\n \"16\": \"Full-body side view standing in a simple black bikini, relaxed posture, whole body in frame head to toe. Soft studio light, plain light grey background.\",\n \"17\": \"Full-body view from behind in a simple black bikini, she looks back over her shoulder at the camera, whole body in frame. Soft studio light, plain light grey background.\",\n \"18\": \"Sitting cross-legged on an unmade bed in an oversized white shirt, messy hair, sleepy smile, soft warm morning light through sheer curtains.\",\n \"19\": \"Mirror selfie in a gym, black sports bra and leggings, phone covering part of the frame but not her face, bright gym lights.\",\n \"20\": \"Medium shot outdoors at golden hour, light summer sundress, wind in her hair, warm backlight with a soft glow around her hair, natural smile.\",\n \"21\": \"Night party photo with direct on-camera flash, black satin mini dress, holding a cocktail glass, slightly blurred city lights behind her.\",\n \"22\": \"Selfie in the driver's seat of a car, seatbelt on, soft daylight from the side window, relaxed smile, casual hoodie.\",\n \"23\": \"Top-down photo of her lying on white bed sheets in a matching white lace lingerie set, hair spread out, soft diffused daylight, calm gaze into the camera.\",\n \"24\": \"Full-body photo walking on a sandy beach toward the camera in a white bikini, midday sun, turquoise sea behind her, candid moment.\",\n \"c1\": \"close-up portrait, front view, neutral expression, plain grey studio background, black tank top\",\n \"c2\": \"close-up portrait, three-quarter view facing left, neutral expression, grey studio background, black tank top\",\n \"c3\": \"close-up portrait, three-quarter view facing right, neutral expression, grey studio background, black tank top\",\n \"c4\": \"close-up side profile facing left, grey studio background, black tank top\",\n \"c5\": \"close-up side profile facing right, grey studio background, black tank top\",\n \"c6\": \"close-up, looking back over the shoulder, slight smile, grey studio background\",\n \"c7\": \"close-up portrait, big smile showing teeth, grey studio background, black tank top\",\n \"c8\": \"close-up portrait, laughing, head tilted back, grey studio background\",\n \"c9\": \"close-up portrait, sultry gaze, lips parted, warm side light, dark background\",\n \"c10\": \"low-angle close-up, looking down at the camera, confident expression, blue sky background\",\n \"c11\": \"high-angle selfie, looking up, playful smile, bedroom background, window light\",\n \"c12\": \"extreme close-up of the eyes and upper face, detailed skin, catchlights, soft daylight\",\n \"c13\": \"half-body, white tank top and jeans, standing by a window, natural daylight, bright apartment\",\n \"c14\": \"half-body, black lace bralette, studio light, grey background\",\n \"c15\": \"full body, front view, standing, fitted black bodysuit, barefoot, grey studio background\",\n \"c16\": \"full body, side view, standing, black bikini, grey studio background\",\n \"c17\": \"full body, back view, looking over the shoulder, black bikini, grey studio background\",\n \"c18\": \"sitting on a bed, oversized white shirt, messy hair, sleepy smile, morning light\",\n \"c19\": \"mirror selfie, gym, black sports bra and leggings, holding a phone\",\n \"c20\": \"medium shot, golden hour, summer sundress, wind in the hair, warm backlight, smiling\",\n \"c21\": \"night photo, direct flash, black satin dress, holding a cocktail, city lights background\",\n \"c22\": \"car selfie, driver's seat, hoodie, side window daylight, relaxed smile\",\n \"c23\": \"top-down view, lying on white sheets, white lace lingerie, soft daylight\",\n \"c24\": \"full body, walking on a beach, white bikini, midday sun, sea background\"\n}"
+   ],
+   "title": "Shot list (edit freely)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 14,
+   "type": "StringFormat",
+   "pos": [
+    1830,
+    50
+   ],
+   "size": [
+    210,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "*",
+     "link": 4,
+     "shape": 7,
+     "label": "a"
+    },
+    {
+     "name": "values.b",
+     "type": "*",
+     "link": null,
+     "shape": 7,
+     "label": "b"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      7
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringFormat"
+   },
+   "widgets_values": [
+    "{a}"
+   ],
+   "title": "Key: prompt",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 15,
+   "type": "StringFormat",
+   "pos": [
+    1830,
+    120
+   ],
+   "size": [
+    210,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "*",
+     "link": 5,
+     "shape": 7,
+     "label": "a"
+    },
+    {
+     "name": "values.b",
+     "type": "*",
+     "link": null,
+     "shape": 7,
+     "label": "b"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      9
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringFormat"
+   },
+   "widgets_values": [
+    "c{a}"
+   ],
+   "title": "Key: caption",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 16,
+   "type": "JsonExtractString",
+   "pos": [
+    2070,
+    50
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "json_string",
+     "type": "STRING",
+     "link": 6,
+     "widget": {
+      "name": "json_string"
+     }
+    },
+    {
+     "name": "key",
+     "type": "STRING",
+     "link": 7,
+     "widget": {
+      "name": "key"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      10
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JsonExtractString"
+   },
+   "widgets_values": [
+    "",
+    ""
+   ],
+   "title": "This shot",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 17,
+   "type": "JsonExtractString",
+   "pos": [
+    2070,
+    180
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "json_string",
+     "type": "STRING",
+     "link": 8,
+     "widget": {
+      "name": "json_string"
+     }
+    },
+    {
+     "name": "key",
+     "type": "STRING",
+     "link": 9,
+     "widget": {
+      "name": "key"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      13
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "JsonExtractString"
+   },
+   "widgets_values": [
+    "",
+    ""
+   ],
+   "title": "This caption",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 18,
+   "type": "StringFormat",
+   "pos": [
+    2070,
+    310
+   ],
+   "size": [
+    300,
+    200
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "*",
+     "link": 10,
+     "shape": 7,
+     "label": "a"
+    },
+    {
+     "name": "values.b",
+     "type": "*",
+     "link": 11,
+     "shape": 7,
+     "label": "b"
+    },
+    {
+     "name": "values.c",
+     "type": "*",
+     "link": null,
+     "shape": 7,
+     "label": "c"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      14,
+      19
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringFormat"
+   },
+   "widgets_values": [
+    "Picture 1 is the reference for her face, hair and skin. Picture 2 is the reference for her body shape and proportions. Keep exactly the same person. {b} New photo: {a} Photorealistic, natural skin texture, real camera photo."
+   ],
+   "title": "Full prompt",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 19,
+   "type": "StringFormat",
+   "pos": [
+    2070,
+    540
+   ],
+   "size": [
+    300,
+    100
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "values.a",
+     "type": "*",
+     "link": 12,
+     "shape": 7,
+     "label": "a"
+    },
+    {
+     "name": "values.b",
+     "type": "*",
+     "link": 13,
+     "shape": 7,
+     "label": "b"
+    },
+    {
+     "name": "values.c",
+     "type": "*",
+     "link": null,
+     "shape": 7,
+     "label": "c"
+    }
+   ],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      29
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "StringFormat"
+   },
+   "widgets_values": [
+    "{a}, {b}"
+   ],
+   "title": "Caption = trigger + shot",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 20,
+   "type": "PreviewAny",
+   "pos": [
+    2070,
+    670
+   ],
+   "size": [
+    300,
+    160
+   ],
+   "flags": {},
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "source",
+     "type": "*",
+     "link": 14
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewAny"
+   },
+   "widgets_values": null,
+   "title": "Prompt sent to the model",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 21,
+   "type": "TextEncodeQwenImageEditPlus",
+   "pos": [
+    2440,
+    50
+   ],
+   "size": [
+    320,
+    200
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 15
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 16,
+     "shape": 7
+    },
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 17,
+     "shape": 7
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 18,
+     "shape": 7
+    },
+    {
+     "name": "image3",
+     "type": "IMAGE",
+     "link": null,
+     "shape": 7
+    },
+    {
+     "name": "prompt",
+     "type": "STRING",
+     "link": 19,
+     "widget": {
+      "name": "prompt"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      20,
+      22
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "TextEncodeQwenImageEditPlus"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Encode prompt + both pictures",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 22,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    2440,
+    280
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 20
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      23
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "widgets_values": null,
+   "title": "No negative (cfg 1)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 23,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    2440,
+    360
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      24
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1104,
+    1472,
+    1
+   ],
+   "title": "Size (1104x1472 = 3:4)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 24,
+   "type": "KSampler",
+   "pos": [
+    2790,
+    50
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 21
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 22
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 23
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 24
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      25
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    12345,
+    "randomize",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Sample (8 steps)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 25,
+   "type": "VAEDecode",
+   "pos": [
+    2790,
+    350
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 25
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 26
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      27,
+      28
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 26,
+   "type": "PreviewImage",
+   "pos": [
+    3180,
+    50
+   ],
+   "size": [
+    520,
+    700
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 27
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "PreviewImage"
+   },
+   "widgets_values": null,
+   "title": "★ This shot",
+   "color": "#1f4d3a",
+   "bgcolor": "#143326"
+  },
+  {
+   "id": 27,
+   "type": "SaveImageTextDataSetToFolder",
+   "pos": [
+    3180,
+    780
+   ],
+   "size": [
+    520,
+    140
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 28
+    },
+    {
+     "name": "texts",
+     "type": "STRING",
+     "link": 29,
+     "shape": 7
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImageTextDataSetToFolder"
+   },
+   "widgets_values": [
+    "Lestat_Dataset",
+    "shot",
+    "increment"
+   ],
+   "title": "Save image + caption (.png + .txt)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 28,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    600
+   ],
+   "size": [
+    700,
+    1060
+   ],
+   "flags": {},
+   "order": 28,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## What it does\nFrom one face picture (+ one body picture) it makes **24 different photos of the same fictional person**: angles, expressions, outfits, light and places. Each photo is saved with a matching caption file, ready for training a character LoRA.\n\n## How to use\n1. **Picture 1:** a clear, sharp, front-facing face photo of your character (make it with the Image Generator).\n2. **Picture 2:** a full-body photo of the same character. No body photo? Load the face photo here too.\n3. **Character description:** 1-2 lines - hair, eyes, moles, freckles, build. It helps the model keep small details.\n4. **Trigger word:** the word you will use in training, e.g. `ohwx woman`.\n5. Set **Shot number** to 1. Set the run count next to **Run** to **24** and press Run.\n6. Files go to `output/Lestat_Dataset`: one `.png` + one `.txt` with the same name per shot.\n\n**Redo one shot:** set Shot number to it and run once. **Change the list:** edit *Shot list*: keys `\"1\"`-`\"24\"` are prompts, `\"c1\"`-`\"c24\"` are captions.\n\n**Before training:** delete every image where the face drifted. 15-20 good images beat 24 mixed ones.\n\nModel: Qwen-Image-Edit 2511 (Apache-2.0) with the Lightning 8-step LoRA. All characters are fictional adults; never use a photo of a real person as a reference.\n\n---\n\n‏## מה זה עושה\n‏‏מתמונת פנים אחת, ועוד תמונת גוף אחת, נוצרות **24 תמונות שונות של אותה דמות בדויה**: זוויות, הבעות, בגדים, תאורה ומקומות. ‏כל תמונה נשמרת עם קובץ תיאור משלה, מוכנה לאימון LoRA של דמות.\n\n‏## איך משתמשים\n‏1. **Picture 1:** תמונת פנים חדה וברורה של הדמות, מקדימה. ‏אפשר להכין אותה ב-Image Generator.\n‏2. **Picture 2:** תמונת גוף מלא של אותה דמות. ‏אם אין, טוענים כאן שוב את תמונת הפנים.\n‏3. **Character description:** שורה או שתיים: שיער, עיניים, נקודות חן, נמשים ומבנה גוף. ‏זה עוזר למודל לשמור על פרטים קטנים.\n‏4. **Trigger word:** המילה שתשמש באימון, למשל ohwx woman.\n‏5. מכניסים 1 בצומת **Shot number**. ‏ליד הכפתור **Run** מכניסים **24** במספר ההרצות, ולוחצים Run.\n‏6. הקבצים נשמרים בתיקייה output/Lestat_Dataset: תמונה וקובץ תיאור לכל צילום, עם אותו שם.\n\n‏**ליצור צילום אחד מחדש:** מכניסים את המספר שלו ב-Shot number, ומריצים פעם אחת.\n‏**לשנות את הרשימה:** עורכים את Shot list. ‏המפתחות 1 עד 24 הם הפרומפטים, והמפתחות c1 עד c24 הם התיאורים.\n\n‏**לפני אימון:** מוחקים כל תמונה שבה הפנים השתנו. ‏15 עד 20 תמונות טובות עדיפות על 24 מעורבבות.\n\n‏‏המודל הוא Qwen-Image-Edit 2511, ברישיון Apache-2.0, עם LoRA של Lightning ל-8 צעדים. ‏כל הדמויות בדויות ובגירות. ‏לעולם לא משתמשים בתמונה של אדם אמיתי כתמונת ייחוס."
+   ],
+   "title": "Start here · התחל כאן"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   3,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   3,
+   0,
+   4,
+   0,
+   "MODEL"
+  ],
+  [
+   3,
+   4,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   12,
+   0,
+   14,
+   0,
+   "INT"
+  ],
+  [
+   5,
+   12,
+   0,
+   15,
+   0,
+   "INT"
+  ],
+  [
+   6,
+   13,
+   0,
+   16,
+   0,
+   "STRING"
+  ],
+  [
+   7,
+   14,
+   0,
+   16,
+   1,
+   "STRING"
+  ],
+  [
+   8,
+   13,
+   0,
+   17,
+   0,
+   "STRING"
+  ],
+  [
+   9,
+   15,
+   0,
+   17,
+   1,
+   "STRING"
+  ],
+  [
+   10,
+   16,
+   0,
+   18,
+   0,
+   "STRING"
+  ],
+  [
+   11,
+   10,
+   0,
+   18,
+   1,
+   "STRING"
+  ],
+  [
+   12,
+   11,
+   0,
+   19,
+   0,
+   "STRING"
+  ],
+  [
+   13,
+   17,
+   0,
+   19,
+   1,
+   "STRING"
+  ],
+  [
+   14,
+   18,
+   0,
+   20,
+   0,
+   "STRING"
+  ],
+  [
+   15,
+   6,
+   0,
+   21,
+   0,
+   "CLIP"
+  ],
+  [
+   16,
+   7,
+   0,
+   21,
+   1,
+   "VAE"
+  ],
+  [
+   17,
+   8,
+   0,
+   21,
+   2,
+   "IMAGE"
+  ],
+  [
+   18,
+   9,
+   0,
+   21,
+   3,
+   "IMAGE"
+  ],
+  [
+   19,
+   18,
+   0,
+   21,
+   5,
+   "STRING"
+  ],
+  [
+   20,
+   21,
+   0,
+   22,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   21,
+   5,
+   0,
+   24,
+   0,
+   "MODEL"
+  ],
+  [
+   22,
+   21,
+   0,
+   24,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   23,
+   22,
+   0,
+   24,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   24,
+   23,
+   0,
+   24,
+   3,
+   "LATENT"
+  ],
+  [
+   25,
+   24,
+   0,
+   25,
+   0,
+   "LATENT"
+  ],
+  [
+   26,
+   7,
+   0,
+   25,
+   1,
+   "VAE"
+  ],
+  [
+   27,
+   25,
+   0,
+   26,
+   0,
+   "IMAGE"
+  ],
+  [
+   28,
+   25,
+   0,
+   27,
+   0,
+   "IMAGE"
+  ],
+  [
+   29,
+   19,
+   0,
+   27,
+   1,
+   "STRING"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Models",
+   "bounding": [
+    0,
+    0,
+    720,
+    1700
+   ],
+   "color": "#3B5B8C",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Your Character",
+   "bounding": [
+    740,
+    0,
+    700,
+    760
+   ],
+   "color": "#6F43D6",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Shot Picker",
+   "bounding": [
+    1460,
+    0,
+    930,
+    860
+   ],
+   "color": "#6F43D6",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Generate",
+   "bounding": [
+    2420,
+    0,
+    710,
+    520
+   ],
+   "color": "#2E7D6B",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 5,
+   "title": "5 · Output",
+   "bounding": [
+    3160,
+    0,
+    560,
+    940
+   ],
+   "color": "#2F855A",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.3,
+   "offset": [
+    80,
+    520
+   ]
+  },
+  "lestat": {
+   "workflow": "dataset-generator",
+   "version": "1.0.0"
+  }
+ },
+ "version": 0.4
+}

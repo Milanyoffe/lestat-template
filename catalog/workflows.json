@@ -1,45 +1,207 @@
 {
-  "version": "0.2.0",
-  "note": "Test catalog: one workflow. Civitai LoRA licenses are not verified yet; check them before any paid release.",
+  "version": "0.3.0",
+  "note": "Test catalog. Civitai LoRA licenses and the segformer mask model license are not verified yet; check them before any paid release.",
   "workflows": [
     {
       "id": "image-generator",
       "name": "Image Generator",
       "tag": "Images",
-      "description": "Photoreal images on Krea 2: a first pass, a x1.5 detail pass, then skin, color and film finishing. Optional prompt enhancer.",
+      "description": "Photoreal portraits for AI models and influencers on Krea 2: first pass, x1.5 skin-detail pass, then skin, colour and film finishing, with a before/after slider. Optional prompt enhancer.",
       "workflow": "lestat_image_generator.json",
       "min_comfyui": "0.46.0",
       "files": [
-        {"name": "krea2_raw_bf16.safetensors", "folder": "diffusion_models", "size": 26283332608,
-         "sha256": "f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7",
-         "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_bf16.safetensors",
-         "license": "Krea 2 Community License"},
-        {"name": "qwen3vl_4b_bf16.safetensors", "folder": "text_encoders", "size": 8875719384,
-         "sha256": "36f3ff447ef59201722e8f9ce6020c9819fdcfba6aa2608c4e09b1c0ce114e34",
-         "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_bf16.safetensors",
-         "license": "Krea 2 Community License"},
-        {"name": "qwen_image_vae.safetensors", "folder": "vae", "size": 253806246,
-         "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
-         "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors",
-         "license": "Krea 2 Community License"},
-        {"name": "(Krea 2) 8-Step Turbo Distill Rank 256 V2026.1.safetensors", "folder": "loras", "size": 1872209738,
-         "sha256": "ca178303453e1152d0e08a36240509b4711c3ccb7596915a20e910c973dd42ae",
-         "url": "https://civitai.com/api/download/models/3089600?fileId=2969169", "license": "unverified (Civitai)"},
-        {"name": "lenovo_krea2.safetensors", "folder": "loras", "size": 114324736,
-         "sha256": "6967840059e54d0ca6771ae00acdc5979266f761175a8c9380f23f1a3723e9a2",
-         "url": "https://civitai.com/api/download/models/3075606", "license": "unverified (Civitai)"},
-        {"name": "RealisticSnapshotKrea2V2.safetensors", "folder": "loras", "size": 1562410304,
-         "sha256": "bc064297da569e9f25fe362d8210b291093fad5fa4f59ea982fa4f7c4151e2bc",
-         "url": "https://civitai.com/api/download/models/3371723", "license": "unverified (Civitai)", "needs": "civitai"},
-        {"name": "Krea2-realism-V2.safetensors", "folder": "loras", "size": 1562410344,
-         "sha256": "fb0048ce3340adc2842ccfcc1a9a61a9773b6628b01ae5a2e139ca9c679e715d",
-         "url": "https://civitai.com/api/download/models/3090634", "license": "unverified (Civitai)", "needs": "civitai"}
+        {
+          "name": "krea2_raw_bf16.safetensors",
+          "folder": "diffusion_models",
+          "size": 26283332608,
+          "sha256": "f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_bf16.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "qwen3vl_4b_bf16.safetensors",
+          "folder": "text_encoders",
+          "size": 8875719384,
+          "sha256": "36f3ff447ef59201722e8f9ce6020c9819fdcfba6aa2608c4e09b1c0ce114e34",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_bf16.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "qwen_image_vae.safetensors",
+          "folder": "vae",
+          "size": 253806246,
+          "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "(Krea 2) 8-Step Turbo Distill Rank 256 V2026.1.safetensors",
+          "folder": "loras",
+          "size": 1872209738,
+          "sha256": "ca178303453e1152d0e08a36240509b4711c3ccb7596915a20e910c973dd42ae",
+          "url": "https://civitai.com/api/download/models/3089600?fileId=2969169",
+          "license": "unverified (Civitai)"
+        },
+        {
+          "name": "lenovo_krea2.safetensors",
+          "folder": "loras",
+          "size": 114324736,
+          "sha256": "6967840059e54d0ca6771ae00acdc5979266f761175a8c9380f23f1a3723e9a2",
+          "url": "https://civitai.com/api/download/models/3075606",
+          "license": "unverified (Civitai)"
+        },
+        {
+          "name": "RealisticSnapshotKrea2V2.safetensors",
+          "folder": "loras",
+          "size": 1562410304,
+          "sha256": "bc064297da569e9f25fe362d8210b291093fad5fa4f59ea982fa4f7c4151e2bc",
+          "url": "https://civitai.com/api/download/models/3371723",
+          "license": "unverified (Civitai)",
+          "needs": "civitai"
+        },
+        {
+          "name": "Krea2-realism-V2.safetensors",
+          "folder": "loras",
+          "size": 1562410344,
+          "sha256": "fb0048ce3340adc2842ccfcc1a9a61a9773b6628b01ae5a2e139ca9c679e715d",
+          "url": "https://civitai.com/api/download/models/3090634",
+          "license": "unverified (Civitai)",
+          "needs": "civitai"
+        }
       ],
       "nodes": [
-        {"name": "rgthree-comfy", "repo": "https://github.com/rgthree/rgthree-comfy", "ref": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e"},
-        {"name": "ComfyUI-KJNodes", "repo": "https://github.com/kijai/ComfyUI-KJNodes", "ref": "main"},
-        {"name": "ComfyUI_LC123_nodes", "repo": "https://github.com/lonecatone23/ComfyUI_LC123_nodes", "ref": "04041dbeb32cb1f3b8c269882da1d419d1242c61"},
-        {"name": "ComfyUI_LC_MaskMaker_nodes", "repo": "https://github.com/lonecatone23/ComfyUI_LC_MaskMaker_nodes", "ref": "d5868e871a48ae60651299051af7c25206e77847"}
+        {
+          "name": "rgthree-comfy",
+          "repo": "https://github.com/rgthree/rgthree-comfy",
+          "ref": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e"
+        },
+        {
+          "name": "ComfyUI-KJNodes",
+          "repo": "https://github.com/kijai/ComfyUI-KJNodes",
+          "ref": "main"
+        },
+        {
+          "name": "ComfyUI_LC123_nodes",
+          "repo": "https://github.com/lonecatone23/ComfyUI_LC123_nodes",
+          "ref": "04041dbeb32cb1f3b8c269882da1d419d1242c61"
+        },
+        {
+          "name": "ComfyUI_LC_MaskMaker_nodes",
+          "repo": "https://github.com/lonecatone23/ComfyUI_LC_MaskMaker_nodes",
+          "ref": "d5868e871a48ae60651299051af7c25206e77847"
+        }
+      ]
+    },
+    {
+      "id": "lora-tester",
+      "name": "LoRA Tester",
+      "tag": "Training",
+      "description": "Same prompt and seed in 12 slots, one LoRA per slot, saved as one labelled grid. Pick the best epoch or strength of your character LoRA.",
+      "workflow": "lestat_lora_tester.json",
+      "min_comfyui": "0.46.0",
+      "files": [
+        {
+          "name": "krea2_raw_bf16.safetensors",
+          "folder": "diffusion_models",
+          "size": 26283332608,
+          "sha256": "f99bb0ff8e362b77342bc4994e0c50906fe7ef7074864b181b7d48d2fa6d03d7",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/diffusion_models/krea2_raw_bf16.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "qwen3vl_4b_bf16.safetensors",
+          "folder": "text_encoders",
+          "size": 8875719384,
+          "sha256": "36f3ff447ef59201722e8f9ce6020c9819fdcfba6aa2608c4e09b1c0ce114e34",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/text_encoders/qwen3vl_4b_bf16.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "qwen_image_vae.safetensors",
+          "folder": "vae",
+          "size": 253806246,
+          "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "(Krea 2) 8-Step Turbo Distill Rank 256 V2026.1.safetensors",
+          "folder": "loras",
+          "size": 1872209738,
+          "sha256": "ca178303453e1152d0e08a36240509b4711c3ccb7596915a20e910c973dd42ae",
+          "url": "https://civitai.com/api/download/models/3089600?fileId=2969169",
+          "license": "unverified (Civitai)"
+        },
+        {
+          "name": "RealisticSnapshotKrea2V2.safetensors",
+          "folder": "loras",
+          "size": 1562410304,
+          "sha256": "bc064297da569e9f25fe362d8210b291093fad5fa4f59ea982fa4f7c4151e2bc",
+          "url": "https://civitai.com/api/download/models/3371723",
+          "license": "unverified (Civitai)",
+          "needs": "civitai"
+        }
+      ],
+      "nodes": [
+        {
+          "name": "rgthree-comfy",
+          "repo": "https://github.com/rgthree/rgthree-comfy",
+          "ref": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e"
+        },
+        {
+          "name": "ComfyUI-KJNodes",
+          "repo": "https://github.com/kijai/ComfyUI-KJNodes",
+          "ref": "main"
+        }
+      ]
+    },
+    {
+      "id": "dataset-generator",
+      "name": "Dataset Generator",
+      "tag": "Training",
+      "description": "One face + one body reference -> 24 captioned shots of the same fictional character (angles, expressions, outfits, light), ready for LoRA training.",
+      "workflow": "lestat_dataset_generator.json",
+      "min_comfyui": "0.46.0",
+      "files": [
+        {
+          "name": "qwen_image_edit_2511_fp8mixed.safetensors",
+          "folder": "diffusion_models",
+          "size": 20533762817,
+          "sha256": "c9fdc158e46d3b61ef75f21ae866ca2fe808bf4a53643120d1c1e87c19280a4e",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image-Edit/resolve/main/split_files/diffusion_models/qwen_image_edit_2511_fp8mixed.safetensors",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "qwen_2.5_vl_7b_fp8_scaled.safetensors",
+          "folder": "text_encoders",
+          "size": 9384670680,
+          "sha256": "cb5636d852a0ea6a9075ab1bef496c0db7aef13c02350571e388aea959c5c0b4",
+          "url": "https://huggingface.co/Comfy-Org/Qwen-Image/resolve/main/split_files/text_encoders/qwen_2.5_vl_7b_fp8_scaled.safetensors",
+          "license": "Apache-2.0"
+        },
+        {
+          "name": "qwen_image_vae.safetensors",
+          "folder": "vae",
+          "size": 253806246,
+          "sha256": "a70580f0213e67967ee9c95f05bb400e8fb08307e017a924bf3441223e023d1f",
+          "url": "https://huggingface.co/Comfy-Org/Krea-2/resolve/main/vae/qwen_image_vae.safetensors",
+          "license": "Krea 2 Community License"
+        },
+        {
+          "name": "Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+          "folder": "loras",
+          "size": 849608296,
+          "sha256": "a9e81a58a78f260f67b337a6f615e8fa4cd3bc79847c77b7d61a581b789b1ba8",
+          "url": "https://huggingface.co/lightx2v/Qwen-Image-Edit-2511-Lightning/resolve/main/Qwen-Image-Edit-2511-Lightning-8steps-V1.0-bf16.safetensors",
+          "license": "Apache-2.0"
+        }
+      ],
+      "nodes": [
+        {
+          "name": "rgthree-comfy",
+          "repo": "https://github.com/rgthree/rgthree-comfy",
+          "ref": "bc48c6aaeca87bedbc14245d89f9bc6be37a630e"
+        }
       ]
     }
   ]

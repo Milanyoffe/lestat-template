@@ -9,6 +9,7 @@ catalog/workflows.json        הקטלוג: מה כל Workflow צריך
 launcher/app.py               השרת, Python בלבד, בלי ספריות חיצוניות
 launcher/static/index.html    המסך
 workflows/                    קובצי ה-Workflow שלנו
+tools/                        הסקריפטים שבונים את קובצי ה-Workflow
 runpod/bootstrap.sh           סקריפט ההפעלה ב-RunPod
 ```
 
@@ -90,3 +91,22 @@ COMFYUI_PASSWORD=<סיסמה של 12 תווים לפחות, בתור RunPod Secr
 - ‏**הפעלה מחדש של ComfyUI:** הסקריפט יוצר את restart_comfy.sh, וכפתור Restart ב-Installer מריץ אותו. ‏לא עוצרים את השרת, כי עצירה עלולה לשחרר את הכרטיס. ‏עוד לא נבדק בשרת.
 - ‏**רישיונות:** ‏4 ה-LoRAs מ-Civitai לא נבדקו. ‏לבדוק לפני מכירה.
 - ‏**תמונת Docker משלנו:** תפתור את ההרצה הידנית. ‏שלב ה בתוכנית.
+
+## ‏סעיף 6: ה-Workflows בקטלוג (5.12.2026)
+
+| ‏Workflow | ‏מודל | ‏גודל | ‏מצב |
+|---|---|---|---|
+| ‏Image Generator | ‏Krea 2 | ‏40.5GB | ‏רץ ב-RunPod. ‏גרסה 1.2 עם תיקונים, עוד לא הורצה |
+| ‏LoRA Tester | ‏Krea 2 | ‏38.8GB, אותם קבצים | ‏לא הורץ |
+| ‏Dataset Generator | ‏Qwen-Image-Edit 2511 | ‏31GB | ‏לא הורץ |
+
+- ‏**לא עורכים את קובצי ה-JSON ידנית.** ‏משנים את הסקריפט בתיקייה tools, ומריצים אותו מחדש:
+
+```text
+cd tools
+python build_image_generator.py ../workflows/lestat_image_generator.json
+python build_lora_tester.py ../workflows/lestat_lora_tester.json
+python build_dataset_generator.py ../workflows/lestat_dataset_generator.json
+```
+
+- ‏**רישיון:** ‏Qwen-Image 2.1 ברישיון מחקר, לשימוש לא מסחרי בלבד. ‏לכן ה-Dataset Generator בנוי על Qwen-Image-Edit 2511, שהוא ברישיון Apache-2.0.

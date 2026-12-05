@@ -1,0 +1,5302 @@
+{
+ "id": "lestat-lora-tester",
+ "revision": 0,
+ "last_node_id": 73,
+ "last_link_id": 149,
+ "nodes": [
+  {
+   "id": 1,
+   "type": "Label (rgthree)",
+   "pos": [
+    0,
+    -330
+   ],
+   "size": [
+    1300,
+    200
+   ],
+   "flags": {},
+   "order": 1,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "Label (rgthree)",
+    "fontSize": 104,
+    "fontFamily": "Segoe UI Semibold",
+    "fontColor": "#ffffff",
+    "textAlign": "left",
+    "backgroundColor": "#6F43D6",
+    "padding": 40,
+    "borderRadius": 40,
+    "angle": 0
+   },
+   "widgets_values": null,
+   "title": "LESTAT  ·  LoRA Tester",
+   "color": "#fff0",
+   "bgcolor": "#fff0"
+  },
+  {
+   "id": 2,
+   "type": "UNETLoader",
+   "pos": [
+    20,
+    50
+   ],
+   "size": [
+    320,
+    100
+   ],
+   "flags": {},
+   "order": 2,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      1
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "UNETLoader"
+   },
+   "widgets_values": [
+    "krea2_raw_bf16.safetensors",
+    "default"
+   ],
+   "title": "Krea 2 Raw",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 3,
+   "type": "CLIPLoader",
+   "pos": [
+    20,
+    190
+   ],
+   "size": [
+    320,
+    130
+   ],
+   "flags": {},
+   "order": 3,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      2
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPLoader"
+   },
+   "widgets_values": [
+    "qwen3vl_4b_bf16.safetensors",
+    "krea2",
+    "default"
+   ],
+   "title": "Text encoder (Qwen3-VL 4B)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 4,
+   "type": "VAELoader",
+   "pos": [
+    20,
+    360
+   ],
+   "size": [
+    320,
+    70
+   ],
+   "flags": {},
+   "order": 4,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "VAE",
+     "type": "VAE",
+     "links": [
+      15,
+      25,
+      35,
+      45,
+      55,
+      65,
+      75,
+      85,
+      95,
+      105,
+      115,
+      125
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAELoader"
+   },
+   "widgets_values": [
+    "qwen_image_vae.safetensors"
+   ],
+   "title": "VAE",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 5,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    370,
+    50
+   ],
+   "size": [
+    330,
+    180
+   ],
+   "flags": {},
+   "order": 5,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 1
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 2
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      3
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [
+      4
+     ],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {
+     "on": true,
+     "lora": "(Krea 2) 8-Step Turbo Distill Rank 256 V2026.1.safetensors",
+     "strength": 0.8,
+     "strengthTwo": null
+    },
+    {
+     "on": true,
+     "lora": "RealisticSnapshotKrea2V2.safetensors",
+     "strength": 0.6,
+     "strengthTwo": null
+    },
+    {},
+    ""
+   ],
+   "title": "Base LoRAs (same for all slots)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 6,
+   "type": "ModelSamplingAuraFlow",
+   "pos": [
+    370,
+    260
+   ],
+   "size": [
+    330,
+    70
+   ],
+   "flags": {},
+   "order": 6,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 3
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      7,
+      17,
+      27,
+      37,
+      47,
+      57,
+      67,
+      77,
+      87,
+      97,
+      107,
+      117
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ModelSamplingAuraFlow"
+   },
+   "widgets_values": [
+    6
+   ],
+   "title": "Realism shift (6)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 7,
+   "type": "PrimitiveStringMultiline",
+   "pos": [
+    760,
+    50
+   ],
+   "size": [
+    460,
+    260
+   ],
+   "flags": {},
+   "order": 7,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "STRING",
+     "type": "STRING",
+     "links": [
+      5
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveStringMultiline"
+   },
+   "widgets_values": [
+    "ohwx woman, close-up portrait of a fictional 24 year old woman looking straight into the camera with a soft, confident half-smile. Natural window light from the left, a clear catchlight in both eyes, real skin with visible pores, a small mole on her cheek. Plain warm beige wall behind her. Candid phone photo, eye level."
+   ],
+   "title": "✍ Test prompt (include your trigger word)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 8,
+   "type": "CLIPTextEncode",
+   "pos": [
+    760,
+    340
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 8,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": 4
+    },
+    {
+     "name": "text",
+     "type": "STRING",
+     "link": 5,
+     "widget": {
+      "name": "text"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      6,
+      9,
+      19,
+      29,
+      39,
+      49,
+      59,
+      69,
+      79,
+      89,
+      99,
+      109,
+      119
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "CLIPTextEncode"
+   },
+   "widgets_values": [
+    ""
+   ],
+   "title": "Encode prompt",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 9,
+   "type": "ConditioningZeroOut",
+   "pos": [
+    760,
+    460
+   ],
+   "size": [
+    300,
+    50
+   ],
+   "flags": {},
+   "order": 9,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "conditioning",
+     "type": "CONDITIONING",
+     "link": 6
+    }
+   ],
+   "outputs": [
+    {
+     "name": "CONDITIONING",
+     "type": "CONDITIONING",
+     "links": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60,
+      70,
+      80,
+      90,
+      100,
+      110,
+      120
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ConditioningZeroOut"
+   },
+   "widgets_values": null,
+   "title": "No negative (cfg 1)",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 10,
+   "type": "EmptySD3LatentImage",
+   "pos": [
+    1250,
+    50
+   ],
+   "size": [
+    300,
+    130
+   ],
+   "flags": {},
+   "order": 10,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      11,
+      21,
+      31,
+      41,
+      51,
+      61,
+      71,
+      81,
+      91,
+      101,
+      111,
+      121
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "EmptySD3LatentImage"
+   },
+   "widgets_values": [
+    1024,
+    1360,
+    1
+   ],
+   "title": "Size (1024x1360 = 3:4)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 11,
+   "type": "PrimitiveInt",
+   "pos": [
+    1250,
+    210
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 11,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      12,
+      22,
+      32,
+      42,
+      52,
+      62,
+      72,
+      82,
+      92,
+      102,
+      112,
+      122
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    424242,
+    "fixed"
+   ],
+   "title": "Seed (same for all slots)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 12,
+   "type": "PrimitiveInt",
+   "pos": [
+    1250,
+    330
+   ],
+   "size": [
+    300,
+    90
+   ],
+   "flags": {},
+   "order": 12,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [
+    {
+     "name": "INT",
+     "type": "INT",
+     "links": [
+      13,
+      23,
+      33,
+      43,
+      53,
+      63,
+      73,
+      83,
+      93,
+      103,
+      113,
+      123
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "PrimitiveInt"
+   },
+   "widgets_values": [
+    8,
+    "fixed"
+   ],
+   "title": "Steps (8 with turbo)",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 13,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    1650,
+    50
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 13,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 7,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      8
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 01 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 14,
+   "type": "KSampler",
+   "pos": [
+    1650,
+    190
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 14,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 8
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 9
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 10
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 11
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 12,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 13,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      14
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 01 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 15,
+   "type": "VAEDecode",
+   "pos": [
+    1650,
+    480
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 15,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 14
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 15
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      16
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 01 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 16,
+   "type": "AddLabel",
+   "pos": [
+    1650,
+    550
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 16,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 16
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      127
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 01",
+    "up"
+   ],
+   "title": "Slot 01 · Label"
+  },
+  {
+   "id": 17,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    1990,
+    50
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 17,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 17,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      18
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 02 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 18,
+   "type": "KSampler",
+   "pos": [
+    1990,
+    190
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 18,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 18
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 19
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 20
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 21
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 22,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 23,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      24
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 02 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 19,
+   "type": "VAEDecode",
+   "pos": [
+    1990,
+    480
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 19,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 24
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 25
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      26
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 02 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 20,
+   "type": "AddLabel",
+   "pos": [
+    1990,
+    550
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 20,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 26
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      128
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 02",
+    "up"
+   ],
+   "title": "Slot 02 · Label"
+  },
+  {
+   "id": 21,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2330,
+    50
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 21,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 27,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      28
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 03 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 22,
+   "type": "KSampler",
+   "pos": [
+    2330,
+    190
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 22,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 28
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 29
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 30
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 31
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 32,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 33,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      34
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 03 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 23,
+   "type": "VAEDecode",
+   "pos": [
+    2330,
+    480
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 23,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 34
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 35
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      36
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 03 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 24,
+   "type": "AddLabel",
+   "pos": [
+    2330,
+    550
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 24,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 36
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      130
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 03",
+    "up"
+   ],
+   "title": "Slot 03 · Label"
+  },
+  {
+   "id": 25,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2670,
+    50
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 25,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 37,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      38
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 04 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 26,
+   "type": "KSampler",
+   "pos": [
+    2670,
+    190
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 26,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 38
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 39
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 40
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 41
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 42,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 43,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      44
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 04 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 27,
+   "type": "VAEDecode",
+   "pos": [
+    2670,
+    480
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 27,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 44
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 45
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      46
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 04 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 28,
+   "type": "AddLabel",
+   "pos": [
+    2670,
+    550
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 28,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 46
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      132
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 04",
+    "up"
+   ],
+   "title": "Slot 04 · Label"
+  },
+  {
+   "id": 29,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    1650,
+    610
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 29,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 47,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      48
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 05 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 30,
+   "type": "KSampler",
+   "pos": [
+    1650,
+    750
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 30,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 48
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 49
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 50
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 51
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 52,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 53,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      54
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 05 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 31,
+   "type": "VAEDecode",
+   "pos": [
+    1650,
+    1040
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 31,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 54
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 55
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      56
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 05 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 32,
+   "type": "AddLabel",
+   "pos": [
+    1650,
+    1110
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 32,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 56
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      133
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 05",
+    "up"
+   ],
+   "title": "Slot 05 · Label"
+  },
+  {
+   "id": 33,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    1990,
+    610
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 33,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 57,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      58
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 06 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 34,
+   "type": "KSampler",
+   "pos": [
+    1990,
+    750
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 34,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 58
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 59
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 60
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 61
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 62,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 63,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      64
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 06 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 35,
+   "type": "VAEDecode",
+   "pos": [
+    1990,
+    1040
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 35,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 64
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 65
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      66
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 06 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 36,
+   "type": "AddLabel",
+   "pos": [
+    1990,
+    1110
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 36,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 66
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      134
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 06",
+    "up"
+   ],
+   "title": "Slot 06 · Label"
+  },
+  {
+   "id": 37,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2330,
+    610
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 37,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 67,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      68
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 07 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 38,
+   "type": "KSampler",
+   "pos": [
+    2330,
+    750
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 38,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 68
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 69
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 70
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 71
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 72,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 73,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      74
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 07 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 39,
+   "type": "VAEDecode",
+   "pos": [
+    2330,
+    1040
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 39,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 74
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 75
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      76
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 07 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 40,
+   "type": "AddLabel",
+   "pos": [
+    2330,
+    1110
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 40,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 76
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      136
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 07",
+    "up"
+   ],
+   "title": "Slot 07 · Label"
+  },
+  {
+   "id": 41,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2670,
+    610
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 41,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 77,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      78
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 08 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 42,
+   "type": "KSampler",
+   "pos": [
+    2670,
+    750
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 42,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 78
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 79
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 80
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 81
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 82,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 83,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      84
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 08 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 43,
+   "type": "VAEDecode",
+   "pos": [
+    2670,
+    1040
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 43,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 84
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 85
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      86
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 08 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 44,
+   "type": "AddLabel",
+   "pos": [
+    2670,
+    1110
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 44,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 86
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      138
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 08",
+    "up"
+   ],
+   "title": "Slot 08 · Label"
+  },
+  {
+   "id": 45,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    1650,
+    1170
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 45,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 87,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      88
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 09 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 46,
+   "type": "KSampler",
+   "pos": [
+    1650,
+    1310
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 46,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 88
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 89
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 90
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 91
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 92,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 93,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      94
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 09 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 47,
+   "type": "VAEDecode",
+   "pos": [
+    1650,
+    1600
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 47,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 94
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 95
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      96
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 09 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 48,
+   "type": "AddLabel",
+   "pos": [
+    1650,
+    1670
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 48,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 96
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      139
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 09",
+    "up"
+   ],
+   "title": "Slot 09 · Label"
+  },
+  {
+   "id": 49,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    1990,
+    1170
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 49,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 97,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      98
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 10 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 50,
+   "type": "KSampler",
+   "pos": [
+    1990,
+    1310
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 50,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 98
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 99
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 100
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 101
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 102,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 103,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      104
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 10 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 51,
+   "type": "VAEDecode",
+   "pos": [
+    1990,
+    1600
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 51,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 104
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 105
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      106
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 10 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 52,
+   "type": "AddLabel",
+   "pos": [
+    1990,
+    1670
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 52,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 106
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      140
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 10",
+    "up"
+   ],
+   "title": "Slot 10 · Label"
+  },
+  {
+   "id": 53,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2330,
+    1170
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 53,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 107,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      108
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 11 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 54,
+   "type": "KSampler",
+   "pos": [
+    2330,
+    1310
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 54,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 108
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 109
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 110
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 111
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 112,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 113,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      114
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 11 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 55,
+   "type": "VAEDecode",
+   "pos": [
+    2330,
+    1600
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 55,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 114
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 115
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      116
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 11 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 56,
+   "type": "AddLabel",
+   "pos": [
+    2330,
+    1670
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 56,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 116
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      142
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 11",
+    "up"
+   ],
+   "title": "Slot 11 · Label"
+  },
+  {
+   "id": 57,
+   "type": "Power Lora Loader (rgthree)",
+   "pos": [
+    2670,
+    1170
+   ],
+   "size": [
+    320,
+    120
+   ],
+   "flags": {},
+   "order": 57,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 117,
+     "shape": 7
+    },
+    {
+     "name": "clip",
+     "type": "CLIP",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "MODEL",
+     "type": "MODEL",
+     "links": [
+      118
+     ],
+     "slot_index": 0
+    },
+    {
+     "name": "CLIP",
+     "type": "CLIP",
+     "links": [],
+     "slot_index": 1
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "Power Lora Loader (rgthree)",
+    "Show Strengths": "Single Strength"
+   },
+   "widgets_values": [
+    {},
+    {
+     "type": "PowerLoraLoaderHeaderWidget"
+    },
+    {},
+    ""
+   ],
+   "title": "Slot 12 · LoRA",
+   "color": "#4a2f8f",
+   "bgcolor": "#2e1d5c"
+  },
+  {
+   "id": 58,
+   "type": "KSampler",
+   "pos": [
+    2670,
+    1310
+   ],
+   "size": [
+    320,
+    270
+   ],
+   "flags": {},
+   "order": 58,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "model",
+     "type": "MODEL",
+     "link": 118
+    },
+    {
+     "name": "positive",
+     "type": "CONDITIONING",
+     "link": 119
+    },
+    {
+     "name": "negative",
+     "type": "CONDITIONING",
+     "link": 120
+    },
+    {
+     "name": "latent_image",
+     "type": "LATENT",
+     "link": 121
+    },
+    {
+     "name": "seed",
+     "type": "INT",
+     "link": 122,
+     "widget": {
+      "name": "seed"
+     }
+    },
+    {
+     "name": "steps",
+     "type": "INT",
+     "link": 123,
+     "widget": {
+      "name": "steps"
+     }
+    }
+   ],
+   "outputs": [
+    {
+     "name": "LATENT",
+     "type": "LATENT",
+     "links": [
+      124
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "KSampler"
+   },
+   "widgets_values": [
+    424242,
+    "fixed",
+    8,
+    1,
+    "euler",
+    "simple",
+    1
+   ],
+   "title": "Slot 12 · Sample",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 59,
+   "type": "VAEDecode",
+   "pos": [
+    2670,
+    1600
+   ],
+   "size": [
+    320,
+    50
+   ],
+   "flags": {},
+   "order": 59,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "samples",
+     "type": "LATENT",
+     "link": 124
+    },
+    {
+     "name": "vae",
+     "type": "VAE",
+     "link": 125
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      126
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "VAEDecode"
+   },
+   "widgets_values": null,
+   "title": "Slot 12 · Decode",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 60,
+   "type": "AddLabel",
+   "pos": [
+    2670,
+    1670
+   ],
+   "size": [
+    320,
+    60
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 60,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image",
+     "type": "IMAGE",
+     "link": 126
+    },
+    {
+     "name": "caption",
+     "type": "STRING",
+     "link": null,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      144
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "AddLabel"
+   },
+   "widgets_values": [
+    24,
+    10,
+    72,
+    48,
+    "white",
+    "black",
+    "TTNorms-Black.otf",
+    "SLOT 12",
+    "up"
+   ],
+   "title": "Slot 12 · Label"
+  },
+  {
+   "id": 61,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    50
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 61,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 127
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 128,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      129
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 1 · join 1",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 62,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    150
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 62,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 129
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 130,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      131
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 1 · join 2",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 63,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    250
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 63,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 131
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 132,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      145
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 1 · join 3",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 64,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    380
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 64,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 133
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 134,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      135
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 2 · join 1",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 65,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    480
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 65,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 135
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 136,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      137
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 2 · join 2",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 66,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    580
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 66,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 137
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 138,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      146
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 2 · join 3",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 67,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    710
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 67,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 139
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 140,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      141
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 3 · join 1",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 68,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    810
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 68,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 141
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 142,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      143
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 3 · join 2",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 69,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    910
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {
+    "collapsed": true
+   },
+   "order": 69,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 143
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 144,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      148
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "right",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Row 3 · join 3",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 70,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    1050
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {},
+   "order": 70,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 145
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 146,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      147
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "down",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Rows 1+2",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 71,
+   "type": "ImageStitch",
+   "pos": [
+    3070,
+    1150
+   ],
+   "size": [
+    280,
+    80
+   ],
+   "flags": {},
+   "order": 71,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "image1",
+     "type": "IMAGE",
+     "link": 147
+    },
+    {
+     "name": "image2",
+     "type": "IMAGE",
+     "link": 148,
+     "shape": 7
+    }
+   ],
+   "outputs": [
+    {
+     "name": "IMAGE",
+     "type": "IMAGE",
+     "links": [
+      149
+     ],
+     "slot_index": 0
+    }
+   ],
+   "properties": {
+    "Node name for S&R": "ImageStitch"
+   },
+   "widgets_values": [
+    "down",
+    true,
+    12,
+    "black"
+   ],
+   "title": "Rows 1-3",
+   "color": "#2b2540",
+   "bgcolor": "#1a1626"
+  },
+  {
+   "id": 72,
+   "type": "SaveImage",
+   "pos": [
+    3390,
+    50
+   ],
+   "size": [
+    900,
+    1180
+   ],
+   "flags": {},
+   "order": 72,
+   "mode": 0,
+   "inputs": [
+    {
+     "name": "images",
+     "type": "IMAGE",
+     "link": 149
+    }
+   ],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "SaveImage"
+   },
+   "widgets_values": [
+    "Lestat/LoRA_Test/grid"
+   ],
+   "title": "★ Comparison grid",
+   "color": "#1f4d3a",
+   "bgcolor": "#143326"
+  },
+  {
+   "id": 73,
+   "type": "MarkdownNote",
+   "pos": [
+    20,
+    480
+   ],
+   "size": [
+    700,
+    1000
+   ],
+   "flags": {},
+   "order": 73,
+   "mode": 0,
+   "inputs": [],
+   "outputs": [],
+   "properties": {
+    "Node name for S&R": "MarkdownNote"
+   },
+   "widgets_values": [
+    "## What it does\nSame prompt, same seed, 12 slots. Each slot adds **one** LoRA on top of the base model, so the only difference between the images is that LoRA. Use it to pick the best epoch of a character LoRA, or the best strength.\n\n## How to use\n1. Put your LoRA files in `models/loras` (Installer → Custom models).\n2. In each **Slot NN · LoRA** press *Add Lora* and pick a file. Two ways to test:\n   - **Epochs:** a different epoch in each slot, all at strength 1.0.\n   - **Strength:** the same LoRA in every slot at 0.4, 0.5, ... 1.5.\n3. Write your **trigger word** in the prompt (the default uses `ohwx woman`).\n4. Press **Run**. The grid is saved to `Lestat/LoRA_Test`.\n\nAn empty slot renders the base model with no LoRA - a useful \"control\" image.\n\n## What to look for\n- **Likeness:** same face in every slot that should look like her.\n- **Overcooked:** waxy skin, burnt colours, the same expression every time = too strong or too many steps.\n- **Undercooked:** the face drifts to a generic woman = too weak or too early.\n\n---\n\n‏## מה זה עושה\n‏‏אותו פרומפט ואותו Seed, ב-12 משבצות. ‏כל משבצת מוסיפה LoRA **אחד** מעל המודל הבסיסי. ‏לכן ההבדל היחיד בין התמונות הוא ה-LoRA. ‏בוחרים כך את ה-Epoch הכי טוב של LoRA לדמות, או את העוצמה הכי טובה.\n\n‏## איך משתמשים\n‏1. שמים את קובצי ה-LoRA בתיקייה models/loras, דרך ה-Installer במסך Custom models.\n‏2. בכל צומת **Slot NN · LoRA** לוחצים Add Lora ובוחרים קובץ. ‏יש שתי דרכים לבדוק:\n‏   - **Epochs:** ‏Epoch אחר בכל משבצת, כולם בעוצמה 1.0.\n‏   - **עוצמה:** אותו LoRA בכל המשבצות, בעוצמות 0.4, ‏0.5 וכן הלאה, עד 1.5.\n‏3. כותבים בפרומפט את **מילת ההפעלה** של ה-LoRA. ‏בברירת המחדל היא ohwx woman.\n‏4. לוחצים **Run**. ‏הרשת נשמרת בתיקייה Lestat/LoRA_Test.\n\n‏‏משבצת ריקה מייצרת את המודל הבסיסי בלי LoRA. ‏זו תמונת ביקורת שימושית.\n\n‏## על מה מסתכלים\n‏- **דמיון:** אותן פנים בכל משבצת שאמורה להיראות כמוה.\n‏- **\"שרוף\":** עור שעווה, צבעים שרופים, אותה הבעה כל פעם. ‏זה אומר עוצמה חזקה מדי, או Epoch מאוחר מדי.\n‏- **\"חסר\":** הפנים נסחפות לאישה כללית. ‏זה אומר עוצמה חלשה מדי, או Epoch מוקדם מדי."
+   ],
+   "title": "Start here · התחל כאן"
+  }
+ ],
+ "links": [
+  [
+   1,
+   2,
+   0,
+   5,
+   0,
+   "MODEL"
+  ],
+  [
+   2,
+   3,
+   0,
+   5,
+   1,
+   "CLIP"
+  ],
+  [
+   3,
+   5,
+   0,
+   6,
+   0,
+   "MODEL"
+  ],
+  [
+   4,
+   5,
+   1,
+   8,
+   0,
+   "CLIP"
+  ],
+  [
+   5,
+   7,
+   0,
+   8,
+   1,
+   "STRING"
+  ],
+  [
+   6,
+   8,
+   0,
+   9,
+   0,
+   "CONDITIONING"
+  ],
+  [
+   7,
+   6,
+   0,
+   13,
+   0,
+   "MODEL"
+  ],
+  [
+   8,
+   13,
+   0,
+   14,
+   0,
+   "MODEL"
+  ],
+  [
+   9,
+   8,
+   0,
+   14,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   10,
+   9,
+   0,
+   14,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   11,
+   10,
+   0,
+   14,
+   3,
+   "LATENT"
+  ],
+  [
+   12,
+   11,
+   0,
+   14,
+   4,
+   "INT"
+  ],
+  [
+   13,
+   12,
+   0,
+   14,
+   5,
+   "INT"
+  ],
+  [
+   14,
+   14,
+   0,
+   15,
+   0,
+   "LATENT"
+  ],
+  [
+   15,
+   4,
+   0,
+   15,
+   1,
+   "VAE"
+  ],
+  [
+   16,
+   15,
+   0,
+   16,
+   0,
+   "IMAGE"
+  ],
+  [
+   17,
+   6,
+   0,
+   17,
+   0,
+   "MODEL"
+  ],
+  [
+   18,
+   17,
+   0,
+   18,
+   0,
+   "MODEL"
+  ],
+  [
+   19,
+   8,
+   0,
+   18,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   20,
+   9,
+   0,
+   18,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   21,
+   10,
+   0,
+   18,
+   3,
+   "LATENT"
+  ],
+  [
+   22,
+   11,
+   0,
+   18,
+   4,
+   "INT"
+  ],
+  [
+   23,
+   12,
+   0,
+   18,
+   5,
+   "INT"
+  ],
+  [
+   24,
+   18,
+   0,
+   19,
+   0,
+   "LATENT"
+  ],
+  [
+   25,
+   4,
+   0,
+   19,
+   1,
+   "VAE"
+  ],
+  [
+   26,
+   19,
+   0,
+   20,
+   0,
+   "IMAGE"
+  ],
+  [
+   27,
+   6,
+   0,
+   21,
+   0,
+   "MODEL"
+  ],
+  [
+   28,
+   21,
+   0,
+   22,
+   0,
+   "MODEL"
+  ],
+  [
+   29,
+   8,
+   0,
+   22,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   30,
+   9,
+   0,
+   22,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   31,
+   10,
+   0,
+   22,
+   3,
+   "LATENT"
+  ],
+  [
+   32,
+   11,
+   0,
+   22,
+   4,
+   "INT"
+  ],
+  [
+   33,
+   12,
+   0,
+   22,
+   5,
+   "INT"
+  ],
+  [
+   34,
+   22,
+   0,
+   23,
+   0,
+   "LATENT"
+  ],
+  [
+   35,
+   4,
+   0,
+   23,
+   1,
+   "VAE"
+  ],
+  [
+   36,
+   23,
+   0,
+   24,
+   0,
+   "IMAGE"
+  ],
+  [
+   37,
+   6,
+   0,
+   25,
+   0,
+   "MODEL"
+  ],
+  [
+   38,
+   25,
+   0,
+   26,
+   0,
+   "MODEL"
+  ],
+  [
+   39,
+   8,
+   0,
+   26,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   40,
+   9,
+   0,
+   26,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   41,
+   10,
+   0,
+   26,
+   3,
+   "LATENT"
+  ],
+  [
+   42,
+   11,
+   0,
+   26,
+   4,
+   "INT"
+  ],
+  [
+   43,
+   12,
+   0,
+   26,
+   5,
+   "INT"
+  ],
+  [
+   44,
+   26,
+   0,
+   27,
+   0,
+   "LATENT"
+  ],
+  [
+   45,
+   4,
+   0,
+   27,
+   1,
+   "VAE"
+  ],
+  [
+   46,
+   27,
+   0,
+   28,
+   0,
+   "IMAGE"
+  ],
+  [
+   47,
+   6,
+   0,
+   29,
+   0,
+   "MODEL"
+  ],
+  [
+   48,
+   29,
+   0,
+   30,
+   0,
+   "MODEL"
+  ],
+  [
+   49,
+   8,
+   0,
+   30,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   50,
+   9,
+   0,
+   30,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   51,
+   10,
+   0,
+   30,
+   3,
+   "LATENT"
+  ],
+  [
+   52,
+   11,
+   0,
+   30,
+   4,
+   "INT"
+  ],
+  [
+   53,
+   12,
+   0,
+   30,
+   5,
+   "INT"
+  ],
+  [
+   54,
+   30,
+   0,
+   31,
+   0,
+   "LATENT"
+  ],
+  [
+   55,
+   4,
+   0,
+   31,
+   1,
+   "VAE"
+  ],
+  [
+   56,
+   31,
+   0,
+   32,
+   0,
+   "IMAGE"
+  ],
+  [
+   57,
+   6,
+   0,
+   33,
+   0,
+   "MODEL"
+  ],
+  [
+   58,
+   33,
+   0,
+   34,
+   0,
+   "MODEL"
+  ],
+  [
+   59,
+   8,
+   0,
+   34,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   60,
+   9,
+   0,
+   34,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   61,
+   10,
+   0,
+   34,
+   3,
+   "LATENT"
+  ],
+  [
+   62,
+   11,
+   0,
+   34,
+   4,
+   "INT"
+  ],
+  [
+   63,
+   12,
+   0,
+   34,
+   5,
+   "INT"
+  ],
+  [
+   64,
+   34,
+   0,
+   35,
+   0,
+   "LATENT"
+  ],
+  [
+   65,
+   4,
+   0,
+   35,
+   1,
+   "VAE"
+  ],
+  [
+   66,
+   35,
+   0,
+   36,
+   0,
+   "IMAGE"
+  ],
+  [
+   67,
+   6,
+   0,
+   37,
+   0,
+   "MODEL"
+  ],
+  [
+   68,
+   37,
+   0,
+   38,
+   0,
+   "MODEL"
+  ],
+  [
+   69,
+   8,
+   0,
+   38,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   70,
+   9,
+   0,
+   38,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   71,
+   10,
+   0,
+   38,
+   3,
+   "LATENT"
+  ],
+  [
+   72,
+   11,
+   0,
+   38,
+   4,
+   "INT"
+  ],
+  [
+   73,
+   12,
+   0,
+   38,
+   5,
+   "INT"
+  ],
+  [
+   74,
+   38,
+   0,
+   39,
+   0,
+   "LATENT"
+  ],
+  [
+   75,
+   4,
+   0,
+   39,
+   1,
+   "VAE"
+  ],
+  [
+   76,
+   39,
+   0,
+   40,
+   0,
+   "IMAGE"
+  ],
+  [
+   77,
+   6,
+   0,
+   41,
+   0,
+   "MODEL"
+  ],
+  [
+   78,
+   41,
+   0,
+   42,
+   0,
+   "MODEL"
+  ],
+  [
+   79,
+   8,
+   0,
+   42,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   80,
+   9,
+   0,
+   42,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   81,
+   10,
+   0,
+   42,
+   3,
+   "LATENT"
+  ],
+  [
+   82,
+   11,
+   0,
+   42,
+   4,
+   "INT"
+  ],
+  [
+   83,
+   12,
+   0,
+   42,
+   5,
+   "INT"
+  ],
+  [
+   84,
+   42,
+   0,
+   43,
+   0,
+   "LATENT"
+  ],
+  [
+   85,
+   4,
+   0,
+   43,
+   1,
+   "VAE"
+  ],
+  [
+   86,
+   43,
+   0,
+   44,
+   0,
+   "IMAGE"
+  ],
+  [
+   87,
+   6,
+   0,
+   45,
+   0,
+   "MODEL"
+  ],
+  [
+   88,
+   45,
+   0,
+   46,
+   0,
+   "MODEL"
+  ],
+  [
+   89,
+   8,
+   0,
+   46,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   90,
+   9,
+   0,
+   46,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   91,
+   10,
+   0,
+   46,
+   3,
+   "LATENT"
+  ],
+  [
+   92,
+   11,
+   0,
+   46,
+   4,
+   "INT"
+  ],
+  [
+   93,
+   12,
+   0,
+   46,
+   5,
+   "INT"
+  ],
+  [
+   94,
+   46,
+   0,
+   47,
+   0,
+   "LATENT"
+  ],
+  [
+   95,
+   4,
+   0,
+   47,
+   1,
+   "VAE"
+  ],
+  [
+   96,
+   47,
+   0,
+   48,
+   0,
+   "IMAGE"
+  ],
+  [
+   97,
+   6,
+   0,
+   49,
+   0,
+   "MODEL"
+  ],
+  [
+   98,
+   49,
+   0,
+   50,
+   0,
+   "MODEL"
+  ],
+  [
+   99,
+   8,
+   0,
+   50,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   100,
+   9,
+   0,
+   50,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   101,
+   10,
+   0,
+   50,
+   3,
+   "LATENT"
+  ],
+  [
+   102,
+   11,
+   0,
+   50,
+   4,
+   "INT"
+  ],
+  [
+   103,
+   12,
+   0,
+   50,
+   5,
+   "INT"
+  ],
+  [
+   104,
+   50,
+   0,
+   51,
+   0,
+   "LATENT"
+  ],
+  [
+   105,
+   4,
+   0,
+   51,
+   1,
+   "VAE"
+  ],
+  [
+   106,
+   51,
+   0,
+   52,
+   0,
+   "IMAGE"
+  ],
+  [
+   107,
+   6,
+   0,
+   53,
+   0,
+   "MODEL"
+  ],
+  [
+   108,
+   53,
+   0,
+   54,
+   0,
+   "MODEL"
+  ],
+  [
+   109,
+   8,
+   0,
+   54,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   110,
+   9,
+   0,
+   54,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   111,
+   10,
+   0,
+   54,
+   3,
+   "LATENT"
+  ],
+  [
+   112,
+   11,
+   0,
+   54,
+   4,
+   "INT"
+  ],
+  [
+   113,
+   12,
+   0,
+   54,
+   5,
+   "INT"
+  ],
+  [
+   114,
+   54,
+   0,
+   55,
+   0,
+   "LATENT"
+  ],
+  [
+   115,
+   4,
+   0,
+   55,
+   1,
+   "VAE"
+  ],
+  [
+   116,
+   55,
+   0,
+   56,
+   0,
+   "IMAGE"
+  ],
+  [
+   117,
+   6,
+   0,
+   57,
+   0,
+   "MODEL"
+  ],
+  [
+   118,
+   57,
+   0,
+   58,
+   0,
+   "MODEL"
+  ],
+  [
+   119,
+   8,
+   0,
+   58,
+   1,
+   "CONDITIONING"
+  ],
+  [
+   120,
+   9,
+   0,
+   58,
+   2,
+   "CONDITIONING"
+  ],
+  [
+   121,
+   10,
+   0,
+   58,
+   3,
+   "LATENT"
+  ],
+  [
+   122,
+   11,
+   0,
+   58,
+   4,
+   "INT"
+  ],
+  [
+   123,
+   12,
+   0,
+   58,
+   5,
+   "INT"
+  ],
+  [
+   124,
+   58,
+   0,
+   59,
+   0,
+   "LATENT"
+  ],
+  [
+   125,
+   4,
+   0,
+   59,
+   1,
+   "VAE"
+  ],
+  [
+   126,
+   59,
+   0,
+   60,
+   0,
+   "IMAGE"
+  ],
+  [
+   127,
+   16,
+   0,
+   61,
+   0,
+   "IMAGE"
+  ],
+  [
+   128,
+   20,
+   0,
+   61,
+   1,
+   "IMAGE"
+  ],
+  [
+   129,
+   61,
+   0,
+   62,
+   0,
+   "IMAGE"
+  ],
+  [
+   130,
+   24,
+   0,
+   62,
+   1,
+   "IMAGE"
+  ],
+  [
+   131,
+   62,
+   0,
+   63,
+   0,
+   "IMAGE"
+  ],
+  [
+   132,
+   28,
+   0,
+   63,
+   1,
+   "IMAGE"
+  ],
+  [
+   133,
+   32,
+   0,
+   64,
+   0,
+   "IMAGE"
+  ],
+  [
+   134,
+   36,
+   0,
+   64,
+   1,
+   "IMAGE"
+  ],
+  [
+   135,
+   64,
+   0,
+   65,
+   0,
+   "IMAGE"
+  ],
+  [
+   136,
+   40,
+   0,
+   65,
+   1,
+   "IMAGE"
+  ],
+  [
+   137,
+   65,
+   0,
+   66,
+   0,
+   "IMAGE"
+  ],
+  [
+   138,
+   44,
+   0,
+   66,
+   1,
+   "IMAGE"
+  ],
+  [
+   139,
+   48,
+   0,
+   67,
+   0,
+   "IMAGE"
+  ],
+  [
+   140,
+   52,
+   0,
+   67,
+   1,
+   "IMAGE"
+  ],
+  [
+   141,
+   67,
+   0,
+   68,
+   0,
+   "IMAGE"
+  ],
+  [
+   142,
+   56,
+   0,
+   68,
+   1,
+   "IMAGE"
+  ],
+  [
+   143,
+   68,
+   0,
+   69,
+   0,
+   "IMAGE"
+  ],
+  [
+   144,
+   60,
+   0,
+   69,
+   1,
+   "IMAGE"
+  ],
+  [
+   145,
+   63,
+   0,
+   70,
+   0,
+   "IMAGE"
+  ],
+  [
+   146,
+   66,
+   0,
+   70,
+   1,
+   "IMAGE"
+  ],
+  [
+   147,
+   70,
+   0,
+   71,
+   0,
+   "IMAGE"
+  ],
+  [
+   148,
+   69,
+   0,
+   71,
+   1,
+   "IMAGE"
+  ],
+  [
+   149,
+   71,
+   0,
+   72,
+   0,
+   "IMAGE"
+  ]
+ ],
+ "groups": [
+  {
+   "id": 1,
+   "title": "1 · Models",
+   "bounding": [
+    0,
+    0,
+    720,
+    1500
+   ],
+   "color": "#3B5B8C",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 2,
+   "title": "2 · Control Panel",
+   "bounding": [
+    740,
+    0,
+    830,
+    560
+   ],
+   "color": "#6F43D6",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 3,
+   "title": "3 · Test Slots",
+   "bounding": [
+    1630,
+    0,
+    1380,
+    1720
+   ],
+   "color": "#2E7D6B",
+   "font_size": 26,
+   "flags": {}
+  },
+  {
+   "id": 4,
+   "title": "4 · Comparison Grid",
+   "bounding": [
+    3050,
+    0,
+    1260,
+    1260
+   ],
+   "color": "#2F855A",
+   "font_size": 26,
+   "flags": {}
+  }
+ ],
+ "config": {},
+ "extra": {
+  "ds": {
+   "scale": 0.28,
+   "offset": [
+    80,
+    520
+   ]
+  },
+  "lestat": {
+   "workflow": "lora-tester",
+   "version": "1.0.0"
+  }
+ },
+ "version": 0.4
+}
