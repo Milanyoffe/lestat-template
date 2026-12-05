@@ -52,7 +52,7 @@ catalog/  launcher/  workflows/  runpod/  README.md
 
 | ‏שדה | ‏ערך |
 |---|---|
-| ‏Container Image | ‏runpod/comfyui:latest |
+| ‏Container Image | ‏runpod/comfyui:3.0.0-comfyuiv0.45.0-cuda12.8 |
 | ‏Container Disk | ‏30GB |
 | ‏Volume Disk | ‏150GB, בנתיב workspace/ |
 | ‏HTTP Ports | ‏8188, 3000, 8888 |

@@ -19,8 +19,17 @@ SRC="$BASE/src"
 COMFY="${COMFYUI_DIR:-/workspace/runpod-slim/ComfyUI}"
 PORT="${LAUNCHER_PORT:-3000}"
 LOG="$BASE/installer.log"
+# Lestat workflows need ComfyUI 0.46+; the official image ships 0.45.
+COMFY_VERSION="${LESTAT_COMFY_VERSION:-v0.47.3}"
 
 log() { echo "[lestat] $*"; }
+
+find_python() {
+  for c in "$COMFY/.venv/bin/python" "$COMFY/venv/bin/python" "$(dirname "$COMFY")/.venv/bin/python"; do
+    [ -x "$c" ] && { echo "$c"; return; }
+  done
+  command -v python3.12 || command -v python3
+}
 mkdir -p "$BASE"
 
 # ---- 1. get or update the repo ------------------------------------------
@@ -38,6 +47,23 @@ else
   fi
 fi
 
+# ---- 1b. bring ComfyUI to the pinned version ---------------------------
+# Runs before the image starts ComfyUI. On a brand-new volume ComfyUI is not
+# there yet, so the update happens on the second start (after installing).
+if [ -d "$COMFY/.git" ]; then
+  have="$(git -C "$COMFY" describe --tags --exact-match 2>/dev/null || echo unknown)"
+  if [ "$have" != "$COMFY_VERSION" ]; then
+    log "updating ComfyUI $have -> $COMFY_VERSION"
+    if git -C "$COMFY" fetch --depth 1 origin tag "$COMFY_VERSION" >/dev/null 2>&1        && git -C "$COMFY" checkout -f "$COMFY_VERSION" >/dev/null 2>&1; then
+      PIP_BREAK_SYSTEM_PACKAGES=1 "$(find_python)" -m pip install -q -r "$COMFY/requirements.txt" >>"$BASE/comfy-update.log" 2>&1         && log "ComfyUI is now $COMFY_VERSION" || log "ComfyUI requirements failed, see $BASE/comfy-update.log"
+    else
+      log "ComfyUI update failed, keeping $have"
+    fi
+  fi
+elif [ -d "$COMFY" ]; then
+  log "ComfyUI at $COMFY is not a git checkout, cannot update it"
+fi
+
 # ---- 2. start the installer in the background ---------------------------
 start_installer() {
   # On a fresh volume the image copies ComfyUI into /workspace first. Wait for it (max 20 min).
@@ -48,11 +74,7 @@ start_installer() {
   [ -f "$COMFY/main.py" ] || { log "ComfyUI not found at $COMFY, installer not started"; return; }
 
   # Use the same Python as ComfyUI, so node requirements land in the right place.
-  PY=""
-  for c in "$COMFY/.venv/bin/python" "$COMFY/venv/bin/python" "$(dirname "$COMFY")/.venv/bin/python"; do
-    [ -x "$c" ] && { PY="$c"; break; }
-  done
-  [ -n "$PY" ] || PY="$(command -v python3.12 || command -v python3)"
+  PY="$(find_python)"
 
   export COMFYUI_DIR="$COMFY" COMFY_PYTHON="$PY" PIP_BREAK_SYSTEM_PACKAGES=1
   export LESTAT_CATALOG="$SRC/catalog/workflows.json" LESTAT_WORKFLOWS="$SRC/workflows"
