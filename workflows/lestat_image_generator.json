@@ -992,7 +992,7 @@
    },
    "widgets_values": [
     "segformer",
-    "models/segformer_b2_clothes (local)",
+    "⬇ Download: segformer_b2_clothes (license: other, verify before commercial use)",
     true,
     false,
     true,
@@ -1001,7 +1001,7 @@
     false,
     0.4,
     "vitmatte",
-    "models/vitmatte (local)",
+    "⬇ Download: vitmatte-small-composition-1k (Apache-2.0)",
     4,
     4,
     0.01,
@@ -1921,7 +1921,7 @@
     "Node name for S&R": "LCNaturalLook"
    },
    "widgets_values": [
-    2,
+    1.0,
     1,
     202612,
     "fixed"
