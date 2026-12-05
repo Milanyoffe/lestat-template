@@ -57,10 +57,10 @@ catalog/  launcher/  workflows/  runpod/  README.md
 | ‏Volume Disk | ‏150GB, בנתיב workspace/ |
 | ‏HTTP Ports | ‏8188, 3000, 8888 |
 
-   - ‏בשדה Container Start Command שמים את השורה הזו, כמו שהיא:
+   - ‏**שדה Container Start Command לא עובד בתמונה הזו.** ‏נבדק ב-5.12.2026: הפקודה של התמונה קבועה, והיא מתעלמת מהשדה. ‏עד שתהיה לנו תמונה משלנו, מריצים את הסקריפט ידנית, ב-Web Terminal של השרת:
 
 ```text
-bash -c "curl -fsSL https://raw.githubusercontent.com/Milanyoffe/lestat-template/main/runpod/bootstrap.sh -o /tmp/lestat.sh && bash /tmp/lestat.sh || exec /start.sh"
+curl -fsSL https://raw.githubusercontent.com/Milanyoffe/lestat-template/main/runpod/bootstrap.sh -o /tmp/lestat.sh && LESTAT_MANUAL=1 bash /tmp/lestat.sh
 ```
 
    - ‏משתני סביבה:
@@ -80,13 +80,13 @@ COMFYUI_PASSWORD=<סיסמה של 12 תווים לפחות, בתור RunPod Secr
    - ‏פותחים את פורט 8188, ואת Workflows ואז lestat_image_generator.
    - ‏מריצים עם הפרומפט וה-Seed שבחרנו להשוואה.
 
-## ‏סעיף 5: מה לא נבדק עדיין ⚠️
+## ‏סעיף 5: מה נבדק ומה לא ⚠️
 
-- ‏**פרטי התמונה הרשמית:** נלקחו מהתבנית של 10sorLabs שבנויה עליה, ולא נבדקו ישירות:
-  - ‏הנתיב של ComfyUI.
-  - ‏שם הקובץ start.sh.
-  - ‏הגרסה של Python.
-- ‏**גרסת ComfyUI:** ה-Workflow צריך גרסה 0.46.0 לפחות, בגלל TextGenerateV2. ‏לבדוק שהתמונה הרשמית חדשה מספיק.
-- ‏**הפעלה מחדש של ComfyUI:** הפקודה תלויה בתמונה. ‏עד שנבדוק, מפעילים מחדש את השרת עצמו מ-RunPod. ‏אחר כך קובעים אותה במשתנה COMFY_RESTART_CMD.
+- ‏**נבדק בשרת, 5.12.2026:**
+  - ‏הנתיב של ComfyUI הוא runpod-slim/ComfyUI, וה-venv הוא venv-cu128.
+  - ‏התמונה מריצה ComfyUI על פורט פנימי 18188, מאחורי סיסמה על פורט 8188.
+  - ‏התוסף KJNodes כבר מותקן בתמונה.
+- ‏**נבדק מתוך הקוד של התמונה:** אין בה .git ל-ComfyUI. ‏לכן הסקריפט מעדכן לגרסה 0.47.3 מקובץ הגרסה ב-GitHub.
+- ‏**הפעלה מחדש של ComfyUI:** הסקריפט יוצר את restart_comfy.sh, וכפתור Restart ב-Installer מריץ אותו. ‏לא עוצרים את השרת, כי עצירה עלולה לשחרר את הכרטיס. ‏עוד לא נבדק בשרת.
 - ‏**רישיונות:** ‏4 ה-LoRAs מ-Civitai לא נבדקו. ‏לבדוק לפני מכירה.
-- ‏**תמונת Docker מלאה:** שלב ה בתוכנית. ‏בונים אותה רק אחרי שהבדיקה עוברת.
+- ‏**תמונת Docker משלנו:** תפתור את ההרצה הידנית. ‏שלב ה בתוכנית.
