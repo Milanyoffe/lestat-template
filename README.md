@@ -68,7 +68,10 @@ bash -c "curl -fsSL https://raw.githubusercontent.com/Milanyoffe/lestat-template
 ```text
 LESTAT_REPO=https://github.com/Milanyoffe/lestat-template.git
 CIVITAI_TOKEN=<המפתח שלך, בתור RunPod Secret>
+COMFYUI_PASSWORD=<סיסמה של 12 תווים לפחות, בתור RunPod Secret>
 ```
+
+   - ‏**חובה:** בלי COMFYUI_PASSWORD, התמונה הרשמית לא מפעילה את ComfyUI בכלל. ‏נבדק ב-5.12.2026.
 
 3. ‏**כרטיס מסך:** לפחות 48GB, למשל L40S או A6000, כי Krea 2 Raw שוקל 26GB. ‏בכרטיס עם 24GB מחליפים בקטלוג לגרסת fp8.
 4. ‏**הבדיקה:**
