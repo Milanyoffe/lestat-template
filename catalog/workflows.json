@@ -24,7 +24,7 @@
          "license": "Krea 2 Community License"},
         {"name": "(Krea 2) 8-Step Turbo Distill Rank 256 V2026.1.safetensors", "folder": "loras", "size": 1872209738,
          "sha256": "ca178303453e1152d0e08a36240509b4711c3ccb7596915a20e910c973dd42ae",
-         "url": "https://civitai.com/api/download/models/3089600", "license": "unverified (Civitai)"},
+         "url": "https://civitai.com/api/download/models/3089600?fileId=2969169", "license": "unverified (Civitai)"},
         {"name": "lenovo_krea2.safetensors", "folder": "loras", "size": 114324736,
          "sha256": "6967840059e54d0ca6771ae00acdc5979266f761175a8c9380f23f1a3723e9a2",
          "url": "https://civitai.com/api/download/models/3075606", "license": "unverified (Civitai)"},
